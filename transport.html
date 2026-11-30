@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.transport">Luxury Transport — Luxury Rental Iceland</title>
+  <meta name="description" data-i18n-content="meta.default" content="Curated luxury rentals, private drivers and bespoke journeys in Iceland. A quiet-luxury preview.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("lri-lang");
+        if (l === "is" || l === "en") document.documentElement.setAttribute("lang", l);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <circle cx="16" cy="16" r="14.5" stroke="#C9B896" stroke-width="0.75"/>
+  <path d="M6 21 L12 11 L16 17 L21 9 L26 21" stroke="#C9B896" stroke-width="0.75" fill="none"/>
+  <path d="M6 21 H26" stroke="#C9B896" stroke-width="0.75"/>
+</svg></span>
+        <span class="logo-text"><span>Luxury Rental</span><em>Iceland</em></span>
+      </a>
+      <nav class="nav-desktop" data-i18n-aria="nav.primary" aria-label="Primary">
+        <a data-i18n="nav.villas" href="villas.html">Villas</a>
+        <a data-i18n="nav.experiences" href="experiences.html">Experiences</a>
+        <a data-i18n="nav.transport" href="transport.html" class="is-active">Transport</a>
+        <a data-i18n="nav.lodges" href="lodges.html">Lodges</a>
+        <a data-i18n="nav.journey" href="trip.html">The Journey</a>
+        <a data-i18n="nav.about" href="about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-host" href="list-property.html" data-i18n="nav.list">List your property</a>
+        <div class="lang-switch" role="group" data-i18n-aria="lang.group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="is" aria-pressed="false" lang="is">IS</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+        </div>
+        <a class="btn btn-sm" href="contact.html" data-i18n="nav.enquire">Enquire</a>
+        <button class="menu-toggle" type="button" data-i18n-aria="nav.openMenu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <a class="logo" href="index.html">
+        <span class="logo-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <circle cx="16" cy="16" r="14.5" stroke="#C9B896" stroke-width="0.75"/>
+  <path d="M6 21 L12 11 L16 17 L21 9 L26 21" stroke="#C9B896" stroke-width="0.75" fill="none"/>
+  <path d="M6 21 H26" stroke="#C9B896" stroke-width="0.75"/>
+</svg></span>
+        <span class="logo-text"><span>Luxury Rental</span><em>Iceland</em></span>
+      </a>
+      <button class="menu-close" type="button" data-i18n-aria="nav.closeMenu" aria-label="Close menu" data-i18n="nav.close">Close</button>
+    </div>
+    <nav data-i18n-aria="nav.mobile" aria-label="Mobile">
+        <a data-i18n="nav.villas" href="villas.html">Villas</a>
+        <a data-i18n="nav.experiences" href="experiences.html">Experiences</a>
+        <a data-i18n="nav.transport" href="transport.html" class="is-active">Transport</a>
+        <a data-i18n="nav.lodges" href="lodges.html">Lodges</a>
+        <a data-i18n="nav.journey" href="trip.html">The Journey</a>
+        <a data-i18n="nav.about" href="about.html">About</a>
+        <a href="list-property.html" data-i18n="nav.list">List your property</a>
+        <a href="contact.html" data-i18n="nav.enquire">Enquire</a>
+    </nav>
+    <p class="mobile-menu-foot" data-i18n="menu.foot">Curated luxury rentals · Preview</p>
+    <div class="mobile-menu-lang">
+        <div class="lang-switch" role="group" data-i18n-aria="lang.group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="is" aria-pressed="false" lang="is">IS</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+        </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="page-hero">
+      <div class="hero-bg scene-road" role="img" data-i18n-aria="trans.aria" aria-label="Abstract road and mountain landscape"></div>
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <span class="eyebrow reveal" data-i18n="trans.eyebrow">Private drivers</span>
+        <h1 class="reveal" data-i18n="trans.title">Luxury transport</h1>
+        <p class="lede reveal" data-i18n="trans.lede">Arrival, a dedicated chauffeur, and highland transfers — described here as sample services, without named companies.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <div class="grid-transport" id="transport-list"></div>
+        <p class="form-note" style="margin-top:40px" data-i18n="trans.footnote">Vehicle types, hours and rates will be published with real partners. Nothing on this page is a live offer.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text"><span>Luxury Rental</span><em>Iceland</em></span>
+        <p data-i18n="footer.blurb">A quiet-luxury platform for private villas, signature experiences and bespoke journeys in Iceland. This site is a design preview.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.explore">Explore</h4>
+        <ul>
+          <li><a data-i18n="nav.villas" href="villas.html">Villas</a></li>
+          <li><a data-i18n="nav.experiences" href="experiences.html">Experiences</a></li>
+          <li><a data-i18n="nav.transport" href="transport.html">Transport</a></li>
+          <li><a data-i18n="nav.lodges" href="lodges.html">Lodges</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.plan">Plan</h4>
+        <ul>
+          <li><a href="trip.html" data-i18n="footer.trip">Build your trip</a></li>
+          <li><a href="list-property.html" data-i18n="nav.list">List your property</a></li>
+          <li><a href="contact.html" data-i18n="footer.enquiry">Enquiry</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.note">Note</h4>
+        <ul>
+          <li><a href="mailto:saga@rekstrarlausnir.is">saga@rekstrarlausnir.is</a></li>
+          <li><p data-i18n="footer.noteBody" style="color:var(--ivory-dim);font-size:14px;font-weight:300;max-width:28ch;">Payments and partner houses will be added when the platform is ready.</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span data-i18n="footer.copyright">Luxury Rental Iceland · 2026</span>
+      <span class="preview-note" data-i18n="footer.sample">All villas, lodges, rates and journeys shown here are sample content.</span>
+    </div>
+  </footer>
+  <button class="concierge-btn" type="button" aria-expanded="false" aria-controls="concierge-panel">
+    <span class="concierge-dot" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="0.8"/><path d="M5 9.2c.8 1 2 1.5 3 1.5s2.2-.5 3-1.5" stroke="currentColor" stroke-width="0.8" fill="none"/><circle cx="6" cy="6.5" r="0.7" fill="currentColor"/><circle cx="10" cy="6.5" r="0.7" fill="currentColor"/></svg>
+    </span>
+    <span class="label" data-i18n="concierge.label">Concierge</span>
+  </button>
+  <div class="concierge-panel" id="concierge-panel" role="dialog" data-i18n-aria="concierge.title" aria-label="Private concierge">
+    <h3 data-i18n="concierge.title">Private concierge</h3>
+    <p data-i18n="concierge.body">Write to saga@rekstrarlausnir.is, or leave an enquiry with the form — it is sent to us. No telephone number is listed yet.</p>
+    <a class="btn btn-filled" href="contact.html" data-i18n="concierge.write">Write an enquiry</a>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/transport.js"></script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="title.home">Luxury Rental Iceland — Private Villas & Experiences</title>
+  <meta name="description" data-i18n-content="meta.home" content="Curated luxury rentals, private drivers and bespoke journeys in Iceland.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("lri-lang");
+        if (l === "is" || l === "en") document.documentElement.setAttribute("lang", l);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <circle cx="16" cy="16" r="14.5" stroke="#C9B896" stroke-width="0.75"/>
+  <path d="M6 21 L12 11 L16 17 L21 9 L26 21" stroke="#C9B896" stroke-width="0.75" fill="none"/>
+  <path d="M6 21 H26" stroke="#C9B896" stroke-width="0.75"/>
+</svg></span>
+        <span class="logo-text"><span>Luxury Rental</span><em>Iceland</em></span>
+      </a>
+      <nav class="nav-desktop" data-i18n-aria="nav.primary" aria-label="Primary">
+        <a data-i18n="nav.villas" href="villas.html">Villas</a>
+        <a data-i18n="nav.experiences" href="experiences.html">Experiences</a>
+        <a data-i18n="nav.transport" href="transport.html" data-i18n="home.viewTrans">Transport</a>
+        <a data-i18n="nav.lodges" href="lodges.html">Lodges</a>
+        <a data-i18n="nav.journey" href="trip.html">The Journey</a>
+        <a data-i18n="nav.about" href="about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-host" href="list-property.html" data-i18n="nav.list">List your property</a>
+        <div class="lang-switch" role="group" data-i18n-aria="lang.group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="is" aria-pressed="false" lang="is">IS</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+        </div>
+        <a class="btn btn-sm" href="contact.html" data-i18n="nav.enquire">Enquire</a>
+        <button class="menu-toggle" type="button" data-i18n-aria="nav.openMenu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <a class="logo" href="index.html">
+        <span class="logo-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <circle cx="16" cy="16" r="14.5" stroke="#C9B896" stroke-width="0.75"/>
+  <path d="M6 21 L12 11 L16 17 L21 9 L26 21" stroke="#C9B896" stroke-width="0.75" fill="none"/>
+  <path d="M6 21 H26" stroke="#C9B896" stroke-width="0.75"/>
+</svg></span>
+        <span class="logo-text"><span>Luxury Rental</span><em>Iceland</em></span>
+      </a>
+      <button class="menu-close" type="button" data-i18n-aria="nav.closeMenu" aria-label="Close menu" data-i18n="nav.close">Close</button>
+    </div>
+    <nav data-i18n-aria="nav.mobile" aria-label="Mobile">
+        <a data-i18n="nav.villas" href="villas.html">Villas</a>
+        <a data-i18n="nav.experiences" href="experiences.html">Experiences</a>
+        <a data-i18n="nav.transport" href="transport.html">Transport</a>
+        <a data-i18n="nav.lodges" href="lodges.html">Lodges</a>
+        <a data-i18n="nav.journey" href="trip.html">The Journey</a>
+        <a data-i18n="nav.about" href="about.html">About</a>
+        <a href="list-property.html" data-i18n="nav.list">List your property</a>
+        <a href="contact.html" data-i18n="nav.enquire">Enquire</a>
+    </nav>
+    <p class="mobile-menu-foot" data-i18n="menu.foot">Curated luxury rentals · Preview</p>
+    <div class="mobile-menu-lang">
+        <div class="lang-switch" role="group" data-i18n-aria="lang.group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="is" aria-pressed="false" lang="is">IS</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+        </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg" role="img" data-i18n-aria="hero.aria" aria-label="Abstract Icelandic landscape at dawn"></div>
+      <div class="hero-shade"></div>
+      <div class="container hero-content">
+        <p class="eyebrow reveal" data-i18n="hero.eyebrow">A private Iceland</p>
+        <h1 class="reveal" data-i18n="hero.title">Discover Iceland’s Most Exclusive Private Villas &amp; Experiences</h1>
+        <p class="hero-tagline reveal" data-i18n="hero.tagline">Curated Luxury Rentals • Private Drivers • Bespoke Journeys</p>
+        <form class="search-panel reveal" id="hero-search" action="villas.html" method="get">
+          <div class="search-row">
+            <div class="field">
+              <label for="search-location" data-i18n="search.where">Where</label>
+              <select id="search-location" name="location">
+                <option value="" data-i18n="search.allRegions">All regions</option>
+                <option value="golden-circle" data-i18n="loc.goldenCircle">Golden Circle</option>
+                <option value="south-coast" data-i18n="loc.southCoast">South Coast</option>
+                <option value="reykjavik" data-i18n="loc.reykjavik">Reykjavík</option>
+                <option value="highlands" data-i18n="loc.highlands">Highlands</option>
+                <option value="west" data-i18n="loc.west">West Iceland</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="search-arrival" data-i18n="search.arrival">Arrival</label>
+              <input id="search-arrival" name="arrival" type="date">
+            </div>
+            <div class="field">
+              <label for="search-departure" data-i18n="search.departure">Departure</label>
+              <input id="search-departure" name="departure" type="date">
+            </div>
+            <div class="field">
+              <label for="search-guests" data-i18n="search.guests">Guests</label>
+              <select id="search-guests" name="guests">
+                <option value="" data-i18n="search.any">Any</option>
+                <option value="2" data-i18n="search.g2">2+</option>
+                <option value="4" data-i18n="search.g4">4+</option>
+                <option value="6" data-i18n="search.g6">6+</option>
+                <option value="8" data-i18n="search.g8">8+</option>
+                <option value="10" data-i18n="search.g10">10+</option>
+              </select>
+            </div>
+            <button class="btn btn-filled" type="submit" data-i18n="search.search">Search</button>
+          </div>
+          <div class="quick-filters" data-i18n-aria="search.quickRegions" aria-label="Quick regions">
+            <a class="chip" href="villas.html?location=golden-circle" data-i18n="loc.goldenCircle">Golden Circle</a>
+            <a class="chip" href="villas.html?location=south-coast" data-i18n="loc.southCoast">South Coast</a>
+            <a class="chip" href="villas.html?location=reykjavik" data-i18n="loc.reykjavik">Reykjavík</a>
+            <a class="chip" href="villas.html?location=highlands" data-i18n="loc.highlands">Highlands</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="villas">
+      <div class="container">
+        <div class="section-head reveal-on">
+          <div class="left">
+            <span class="section-kicker" data-i18n="home.villasKicker">Handpicked villas</span>
+            <h2 data-i18n="home.villasTitle">Houses held in quiet</h2>
+            <p class="section-intro" data-i18n="home.villasIntro">A small collection of private houses, imagined for this preview. Every card is sample content — real partners and photography will replace it.</p>
+          </div>
+          <a class="btn" href="villas.html" data-i18n="home.viewVillas">View all villas</a>
+        </div>
+        <div class="grid-villas" id="home-villas"></div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="experiences">
+      <div class="container">
+        <div class="section-head reveal-on">
+          <div class="left">
+            <span class="section-kicker" data-i18n="home.expKicker">Signature experiences</span>
+            <h2 data-i18n="home.expTitle">Days composed, not packed</h2>
+            <p class="section-intro" data-i18n="home.expIntro">Experiences are written as a tone of travel, not as a catalogue of operators. No partnerships are claimed here.</p>
+          </div>
+          <a class="btn" href="experiences.html" data-i18n="home.viewExp">All experiences</a>
+        </div>
+        <div class="grid-exp" id="home-experiences"></div>
+      </div>
+    </section>
+
+    <section class="section" id="transport">
+      <div class="container">
+        <div class="section-head reveal-on">
+          <div class="left">
+            <span class="section-kicker" data-i18n="home.transKicker">Luxury transport</span>
+            <h2 data-i18n="home.transTitle">The same quiet from door to door</h2>
+            <p class="section-intro" data-i18n="home.transIntro">Private arrivals, a dedicated chauffeur, and highland transfers when the weather allows. Sample service descriptions only.</p>
+          </div>
+          <a class="btn" href="transport.html">Transport</a>
+        </div>
+        <div class="grid-transport" id="home-transport"></div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="lodges">
+      <div class="container">
+        <div class="section-head reveal-on">
+          <div class="left">
+            <span class="section-kicker" data-i18n="home.lodgesKicker">Featured lodges</span>
+            <h2 data-i18n="home.lodgesTitle">When a house should feel like a lodge</h2>
+            <p class="section-intro" data-i18n="home.lodgesIntro">A few larger, sample properties for gatherings. Names and places are invented for this preview.</p>
+          </div>
+          <a class="btn" href="lodges.html" data-i18n="home.viewLodges">All lodges</a>
+        </div>
+        <div class="grid-lodges" id="home-lodges"></div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container why-grid">
+        <div class="why-aside reveal-on">
+          <span class="section-kicker" data-i18n="why.kicker">Why choose us</span>
+          <p data-i18n-html="why.lead">Not a marketplace. A <em>short list</em> of houses and journeys, held to a quiet standard.</p>
+        </div>
+        <div class="why-list reveal-on">
+          <div class="why-item">
+            <h3 data-i18n="why.1title">Quiet luxury, never display</h3>
+            <p data-i18n="why.1body">The tone is closer to a private house than a resort brochure. Materials, light and time matter more than ornament.</p>
+          </div>
+          <div class="why-item">
+            <h3 data-i18n="why.2title">Hand-selected, not listed at scale</h3>
+            <p data-i18n="why.2body">When real houses join, they will be few and chosen with care. This preview uses clearly marked sample listings only.</p>
+          </div>
+          <div class="why-item">
+            <h3 data-i18n="why.3title">A journey with a single thread</h3>
+            <p data-i18n="why.3body">Stays, drivers and days in the landscape are planned together, so the week has rhythm rather than a string of bookings.</p>
+          </div>
+          <div class="why-item">
+            <h3 data-i18n="why.4title">Privacy as a given</h3>
+            <p data-i18n="why.4body">Enquiries are treated as a private correspondence, not a sales funnel. A concierge line will be published when the service is live.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="journey">
+      <div class="container">
+        <div class="section-head reveal-on">
+          <div class="left">
+            <span class="section-kicker" data-i18n="trip.kicker">Build your trip</span>
+            <h2 data-i18n="trip.title">Four quiet steps</h2>
+            <p class="section-intro" data-i18n="trip.intro">Sketch a journey from sample stays and experiences. Nothing is booked or sent in this preview.</p>
+          </div>
+        </div>
+        <div class="wizard" id="trip-wizard">
+          <div class="wizard-steps" role="tablist">
+            <button type="button" class="wizard-step is-active" data-step="1"><strong data-i18n="trip.when">When &amp; who</strong><span data-i18n="trip.step1">Step 1</span></button>
+            <button type="button" class="wizard-step" data-step="2"><strong data-i18n="trip.stay">Where to stay</strong><span data-i18n="trip.step2">Step 2</span></button>
+            <button type="button" class="wizard-step" data-step="3"><strong data-i18n="trip.days">Days &amp; roads</strong><span data-i18n="trip.step3">Step 3</span></button>
+            <button type="button" class="wizard-step" data-step="4"><strong data-i18n="trip.enquire">Enquire</strong><span data-i18n="trip.step4">Step 4</span></button>
+          </div>
+          <div class="wizard-panel is-active" data-step="1">
+            <div class="wizard-grid">
+              <div class="field">
+                <label for="trip-arrival" data-i18n="search.arrival">Arrival</label>
+                <input id="trip-arrival" name="arrival" type="date">
+              </div>
+              <div class="field">
+                <label for="trip-departure" data-i18n="search.departure">Departure</label>
+                <input id="trip-departure" name="departure" type="date">
+              </div>
+              <div class="field">
+                <label for="trip-guests" data-i18n="search.guests">Guests</label>
+                <select id="trip-guests" name="guests">
+                  <option value="2">2</option>
+                  <option value="4" selected>4</option>
+                  <option value="6">6</option>
+                  <option value="8">8</option>
+                  <option value="10">10+</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-i18n="trip.occasion">Occasion</label>
+                <div class="choice-grid" style="margin-top:6px">
+                  <button type="button" class="choice" data-choice="occasion" data-value="retreat"><strong data-i18n="occ.retreat">A quiet retreat</strong><span data-i18n="occ.retreatNote">Unhurried days at the house</span></button>
+                  <button type="button" class="choice" data-choice="occasion" data-value="family"><strong data-i18n="occ.family">A family gathering</strong><span data-i18n="occ.familyNote">Space for several generations</span></button>
+                  <button type="button" class="choice" data-choice="occasion" data-value="winter"><strong data-i18n="occ.winter">Winter lights</strong><span data-i18n="occ.winterNote">Dark months and clear nights</span></button>
+                  <button type="button" class="choice" data-choice="occasion" data-value="summer"><strong data-i18n="occ.summer">Long summer days</strong><span data-i18n="occ.summerNote">Light that barely leaves</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="wizard-actions">
+              <span></span>
+              <button type="button" class="btn btn-filled" data-next data-i18n="trip.continue">Continue</button>
+            </div>
+          </div>
+          <div class="wizard-panel" data-step="2">
+            <p class="section-intro" style="margin-bottom:20px" data-i18n="trip.selectStays">Select one or more sample houses or lodges. These are not available to book.</p>
+            <div class="choice-grid" id="stay-choices"></div>
+            <div class="wizard-actions">
+              <button type="button" class="btn" data-prev data-i18n="trip.back">Back</button>
+              <button type="button" class="btn btn-filled" data-next>Continue</button>
+            </div>
+          </div>
+          <div class="wizard-panel" data-step="3">
+            <p class="section-intro" style="margin-bottom:12px" data-i18n="trip.experiences">Experiences</p>
+            <div class="choice-grid" id="exp-choices" style="margin-bottom:28px"></div>
+            <p class="section-intro" style="margin-bottom:12px" data-i18n="trip.transport">Transport</p>
+            <div class="choice-grid" id="transport-choices"></div>
+            <div class="wizard-actions">
+              <button type="button" class="btn" data-prev>Back</button>
+              <button type="button" class="btn btn-filled" data-next>Continue</button>
+            </div>
+          </div>
+          <div class="wizard-panel" data-step="4">
+            <ul class="review-list" id="trip-review"></ul>
+            <form data-enquire>
+            <input class="hp-trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <input type="hidden" id="trip-summary-field" name="summary">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="trip-name" data-i18n="form.name">Name</label>
+                  <input id="trip-name" name="name" type="text" required autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="trip-email" data-i18n="form.email">Email</label>
+                  <input id="trip-email" name="email" type="email" required autocomplete="email">
+                </div>
+                <div class="field span-2">
+                  <label for="trip-message" data-i18n="trip.noteTo">A note to the concierge</label>
+                  <textarea id="trip-message" name="message" data-i18n-placeholder="trip.notePh" placeholder="Tell us how you would like the week to feel."></textarea>
+                </div>
+              </div>
+              <div class="wizard-actions">
+                <button type="button" class="btn" data-prev>Back</button>
+                <button type="submit" class="btn btn-filled" data-i18n="form.send">Send enquiry</button>
+              </div>
+              <p class="form-note" data-i18n="trip.formNote">The enquiry is sent to us. This form does not take a payment or create a booking.</p>
+            </form>
+            <div class="form-success" tabindex="-1">
+              <h3 data-i18n="form.thankYou">Thank you.</h3>
+              <p data-i18n="trip.successBody">Thank you. Your message has been sent. Nothing has been booked, and no payment has been taken. We will be in touch at the email you gave.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section section-dark" id="hosts">
+      <div class="container split">
+        <div class="reveal-on">
+          <span class="section-kicker" data-i18n="home.hostKicker">For hosts</span>
+          <h2 data-i18n="home.hostTitle">A place in a short collection</h2>
+          <p class="section-intro" data-i18n="home.hostIntro">If you have a house that belongs in quiet luxury, you are welcome to begin a listing. Commission is kept low, at 5–10%.</p>
+          <div style="margin-top:28px">
+            <a class="btn" href="list-property.html" data-i18n="home.hostCta">List your property</a>
+          </div>
+        </div>
+        <div class="why-list reveal-on">
+          <div class="why-item">
+            <h3 data-i18n="host.value1Title">Low commission, 5–10%</h3>
+            <p data-i18n="host.value1Body">A modest share, stated plainly. The exact rate is agreed when a house is accepted.</p>
+          </div>
+          <div class="why-item">
+            <h3 data-i18n="host.value2Title">Guests who want quiet luxury</h3>
+            <p data-i18n="host.value2Body">The collection is kept short, so the travellers it draws are looking for privacy rather than a marketplace.</p>
+          </div>
+          <div class="why-item">
+            <h3 data-i18n="host.value3Title">Drivers and experiences, together</h3>
+            <p data-i18n="host.value3Body">A stay can be offered as part of a journey — private drivers and days in the landscape, planned on the same thread.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="enquire">
+      <div class="container split">
+        <div class="reveal-on">
+          <span class="section-kicker" data-i18n="enquire.kicker">Enquiry</span>
+          <h2 data-i18n="enquire.title">Write to us</h2>
+          <p class="section-intro" data-i18n="enquire.intro">Share dates, the size of your party, and how you would like the days to feel. The form is sent to us. It does not create a booking or take a payment.</p>
+        </div>
+        <div class="reveal-on">
+          <form data-enquire>
+            <input class="hp-trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="form-grid">
+              <div class="field">
+                <label for="eq-name" data-i18n="form.name">Name</label>
+                <input id="eq-name" name="name" type="text" required autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="eq-email" data-i18n="form.email">Email</label>
+                <input id="eq-email" name="email" type="email" required autocomplete="email">
+              </div>
+              <div class="field">
+                <label for="eq-dates" data-i18n="enquire.dates">Preferred dates</label>
+                <input id="eq-dates" name="dates" type="text" data-i18n-placeholder="enquire.datesPh" placeholder="For example, early March">
+              </div>
+              <div class="field">
+                <label for="eq-party" data-i18n="form.guests">Guests</label>
+                <input id="eq-party" name="party" type="text" data-i18n-placeholder="enquire.partyPh" placeholder="Number of guests">
+              </div>
+              <div class="field span-2">
+                <label for="eq-message" data-i18n="form.message">Message</label>
+                <textarea id="eq-message" name="message" required></textarea>
+              </div>
+            </div>
+            <div style="margin-top:22px">
+              <button class="btn btn-filled" type="submit">Send enquiry</button>
+            </div>
+            <p class="form-note" data-i18n="enquire.formNote">You can also write to saga@rekstrarlausnir.is. No telephone number is listed yet.</p>
+          </form>
+          <div class="form-success" tabindex="-1">
+            <h3>Thank you.</h3>
+            <p data-i18n="enquire.successBody">Thank you. Your message has been sent. We will be in touch at the email you gave.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text"><span>Luxury Rental</span><em>Iceland</em></span>
+        <p data-i18n="footer.blurb">A quiet-luxury platform for private villas, signature experiences and bespoke journeys in Iceland. This site is a design preview.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.explore">Explore</h4>
+        <ul>
+          <li><a data-i18n="nav.villas" href="villas.html">Villas</a></li>
+          <li><a data-i18n="nav.experiences" href="experiences.html">Experiences</a></li>
+          <li><a data-i18n="nav.transport" href="transport.html">Transport</a></li>
+          <li><a data-i18n="nav.lodges" href="lodges.html">Lodges</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.plan">Plan</h4>
+        <ul>
+          <li><a href="trip.html" data-i18n="footer.trip">Build your trip</a></li>
+          <li><a href="list-property.html" data-i18n="nav.list">List your property</a></li>
+          <li><a href="contact.html" data-i18n="footer.enquiry">Enquiry</a></li>
+          <li><a href="about.html" data-i18n="nav.about">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.note">Note</h4>
+        <ul>
+          <li><a href="mailto:saga@rekstrarlausnir.is">saga@rekstrarlausnir.is</a></li>
+          <li><p data-i18n="footer.noteBody" style="color:var(--ivory-dim);font-size:14px;font-weight:300;max-width:28ch;">Payments and partner houses will be added when the platform is ready.</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span data-i18n="footer.copyright">Luxury Rental Iceland · 2026</span>
+      <span class="preview-note" data-i18n="footer.sample">All villas, lodges, rates and journeys shown here are sample content.</span>
+    </div>
+  </footer>
+  <button class="concierge-btn" type="button" aria-expanded="false" aria-controls="concierge-panel">
+    <span class="concierge-dot" aria-hidden="true">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="0.8"/><path d="M5 9.2c.8 1 2 1.5 3 1.5s2.2-.5 3-1.5" stroke="currentColor" stroke-width="0.8" fill="none"/><circle cx="6" cy="6.5" r="0.7" fill="currentColor"/><circle cx="10" cy="6.5" r="0.7" fill="currentColor"/></svg>
+    </span>
+    <span class="label" data-i18n="concierge.label">Concierge</span>
+  </button>
+  <div class="concierge-panel" id="concierge-panel" role="dialog" data-i18n-aria="concierge.title" aria-label="Private concierge">
+    <h3 data-i18n="concierge.title">Private concierge</h3>
+    <p data-i18n="concierge.body">Write to saga@rekstrarlausnir.is, or leave an enquiry with the form — it is sent to us. No telephone number is listed yet.</p>
+    <a class="btn btn-filled" href="contact.html" data-i18n="concierge.write">Write an enquiry</a>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/home.js"></script>
+<script src="js/trip.js"></script>
+</body>
+</html>
