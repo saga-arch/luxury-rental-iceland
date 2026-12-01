@@ -5,7 +5,7 @@
   function render() {
     box.innerHTML = LRI.lodges.map(function (l) {
       return '<article class="split reveal-on" style="margin-bottom:72px;align-items:stretch">' +
-        '<div class="lodge-feature" style="min-height:380px"><div class="scene scene-' + l.scene + '" role="img" aria-hidden="true"></div>' +
+        '<div class="lodge-feature" style="min-height:380px">' + LRI.photoScene(l) +
         '<span class="sample-tag">' + LRI.t("tag.listing") + '</span></div>' +
         '<div style="display:flex;flex-direction:column;justify-content:center">' +
         '<div class="card-meta"><span>' + LRI.locationLabel(l.location) + '</span><span>' + LRI.guestLabel(l.guests) + '</span></div>' +

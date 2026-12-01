@@ -11,7 +11,7 @@
       he.innerHTML = LRI.experiences.slice(0, 5).map(function (ex) {
         var feat = ex.featured ? " featured" : "";
         return '<a class="card-exp' + feat + ' reveal-on" href="experiences.html#' + ex.id + '">' +
-          '<div class="scene scene-' + ex.scene + '" role="img" aria-hidden="true"></div>' +
+          LRI.photoScene(ex) +
           '<span class="sample-tag">' + LRI.t("tag.experience") + '</span>' +
           '<div class="card-exp-body"><h3>' + LRI.tx(ex.name) + '</h3><p>' + LRI.tx(ex.blurb) + '</p></div></a>';
       }).join("");
@@ -30,13 +30,13 @@
       var rest = lodges.slice(1);
       hl.innerHTML =
         '<a class="lodge-feature reveal-on" href="lodges.html">' +
-          '<div class="scene scene-' + first.scene + '" role="img" aria-hidden="true"></div>' +
+          LRI.photoScene(first) +
           '<span class="sample-tag">' + LRI.t("tag.listing") + '</span>' +
           '<div class="lodge-body"><div class="card-meta"><span>' + LRI.locationLabel(first.location) + '</span><span>' + LRI.guestLabel(first.guests) + '</span></div>' +
           '<h3>' + first.name + '</h3><p class="card-facts">' + LRI.tx(first.blurb) + '</p></div></a>' +
         '<div class="lodge-stack">' + rest.map(function (l) {
           return '<a class="card-lodge reveal-on" href="lodges.html">' +
-            '<div class="scene scene-' + l.scene + '" role="img" aria-hidden="true"></div>' +
+            LRI.photoScene(l) +
             '<span class="sample-tag">' + LRI.t("tag.listing") + '</span>' +
             '<div class="lodge-body"><div class="card-meta"><span>' + LRI.locationLabel(l.location) + '</span></div>' +
             '<h3>' + l.name + '</h3></div></a>';

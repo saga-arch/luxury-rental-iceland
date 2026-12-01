@@ -9,7 +9,17 @@
     var loc = LRI.locationLabel(villa.location);
 
     var hero = document.getElementById("villa-hero-bg");
-    if (hero) hero.className = "hero-bg scene scene-" + villa.scene;
+    if (hero) {
+      hero.className = "hero-bg";
+      if (villa.image) {
+        hero.innerHTML = '<img src="images/' + villa.image + '" alt="' + LRI.escHtml(LRI.photoAlt(villa)) + '" width="1600" height="1200">';
+      } else {
+        hero.className = "hero-bg scene scene-" + villa.scene;
+        hero.innerHTML = "";
+      }
+    }
+    var heroCap = document.getElementById("villa-hero-caption");
+    if (heroCap) heroCap.textContent = LRI.t("tag.illustrative");
 
     var kicker = document.getElementById("villa-kicker");
     if (kicker) kicker.textContent = loc + " · " + LRI.t("tag.listing");
@@ -39,12 +49,16 @@
 
     var gallery = document.getElementById("villa-gallery");
     if (gallery) {
-      gallery.innerHTML = (villa.scenes || [villa.scene]).map(function (s, i) {
-        var label = LRI.lang === "is"
-          ? "Abstrakt mynd " + (i + 1) + " af " + villa.name
-          : "Abstract view " + (i + 1) + " of " + villa.name;
-        return '<div class="shot scene scene-' + s + '" role="img" aria-label="' + label + '"></div>';
-      }).join("");
+      if (villa.image) {
+        gallery.innerHTML = '<div class="shot">' + LRI.photoScene(villa) + "</div>";
+      } else {
+        gallery.innerHTML = (villa.scenes || [villa.scene]).map(function (s, i) {
+          var label = LRI.lang === "is"
+            ? "Abstrakt mynd " + (i + 1) + " af " + villa.name
+            : "Abstract view " + (i + 1) + " of " + villa.name;
+          return '<div class="shot scene scene-' + s + '" role="img" aria-label="' + label + '"></div>';
+        }).join("");
+      }
     }
 
     var enquire = document.getElementById("villa-enquire");

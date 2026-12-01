@@ -32,6 +32,11 @@ LRI.villas = [
     rate: 189000,
     scene: "coast",
     scenes: ["coast", "night", "ice"],
+    image: "himinglaeva.webp",
+    alt: {
+      en: "Illustrative image of a fictional quiet house above a black-sand beach on Iceland’s South Coast, with a steaming stone lagoon and the open sea.",
+      is: "Myndskreyting af skálduðu kyrrlátu húsi ofan við svartan sand á Suðurströndinni, með gufandi steinlóni og opnu hafi."
+    },
     blurb: {
       en: "A quiet house above black sand, turned toward the open sea.",
       is: "Kyrrlátt hús ofan við svartan sand, snúið að opnu hafi."
@@ -52,6 +57,11 @@ LRI.villas = [
     rate: 215000,
     scene: "circle",
     scenes: ["circle", "moss", "lodge"],
+    image: "birta.webp",
+    alt: {
+      en: "Illustrative image of a fictional valley house in a Golden Circle landscape, with a timber terrace and a steaming tub facing low mountains.",
+      is: "Myndskreyting af skálduðu dalhúsi í landslagi Gullna hringsins, með viðarverönd og gufandi potti sem horfir að lágum fjöllum."
+    },
     blurb: {
       en: "A generous valley house for gatherings that still want privacy.",
       is: "Rúmgott dalhús fyrir samkomur sem þó vilja næði."
@@ -72,6 +82,11 @@ LRI.villas = [
     rate: 142000,
     scene: "city",
     scenes: ["city", "night", "lodge"],
+    image: "hus-nott.webp",
+    alt: {
+      en: "Illustrative image of a fictional town residence at dusk, quietly set back near a harbour, with warm light in the windows.",
+      is: "Myndskreyting af skálduðu bæjarhúsi í rökkri, staðsett í næði nálægt höfn, með hlýju ljósi í gluggum."
+    },
     blurb: {
       en: "A composed town residence, close to the harbour and quietly set back.",
       is: "Yfirvegað bæjarhús, nálægt höfninni og staðsett í næði."
@@ -92,6 +107,11 @@ LRI.villas = [
     rate: 198000,
     scene: "highlands",
     scenes: ["highlands", "ice", "moss"],
+    image: "moberg.webp",
+    alt: {
+      en: "Illustrative image of a fictional highland house of stone and glass between ridgelines, with a small outdoor tub under a pale sky.",
+      is: "Myndskreyting af skálduðu hálendishúsi úr steini og gleri milli fjallshryggja, með litlum útilpotti undir fölum himni."
+    },
     blurb: {
       en: "A highland retreat held between ridgelines and a wide, pale sky.",
       is: "Hálendisathvarf milli fjallshryggja og víðs, fölts himins."
@@ -112,6 +132,11 @@ LRI.villas = [
     rate: 268000,
     scene: "night",
     scenes: ["night", "coast", "lodge"],
+    image: "aska.webp",
+    alt: {
+      en: "Illustrative winter image of a fictional South Coast house beside a steaming lagoon, with snow on black sand and the sea beyond.",
+      is: "Myndskreyting að vetri af skálduðu húsi á Suðurströndinni við gufandi lón, með snjó á svörtum sandi og sjó í baksýn."
+    },
     blurb: {
       en: "The largest of the sample houses — a winter gathering place by the sea.",
       is: "Stærsta sýnishornið — vetrarsamkomustaður við sjó."
@@ -132,6 +157,11 @@ LRI.villas = [
     rate: 128000,
     scene: "west",
     scenes: ["west", "moss", "ice"],
+    image: "kolur.webp",
+    alt: {
+      en: "Illustrative image of a small fictional west-coast cottage with a hot tub on a deck looking toward still water.",
+      is: "Myndskreyting af litlu skálduðu húsi á Vesturlandi, með heitum potti á palli sem horfir að kyrru vatni."
+    },
     blurb: {
       en: "A small west-coast hideaway for two, or a close four.",
       is: "Lítið athvarf á Vesturlandi fyrir tvo, eða náinn fjögurra manna hóp."
@@ -148,6 +178,11 @@ LRI.experiences = [
     id: "glacier",
     scene: "ice",
     featured: true,
+    image: "glacier.webp",
+    alt: {
+      en: "Illustrative image of a quiet, empty glacier in soft morning light.",
+      is: "Myndskreyting af kyrru, auðu jökullandslagi í mjúku morgunljósi."
+    },
     name: { en: "Private glacier morning", is: "Einkamorgunn á jökli" },
     blurb: {
       en: "A slow, guided walk on ice with no group around you — timed for light, not for a schedule.",
@@ -157,6 +192,11 @@ LRI.experiences = [
   {
     id: "lagoon",
     scene: "night",
+    image: "lagoon.webp",
+    alt: {
+      en: "Illustrative image of a small private stone lagoon steaming in a moss and lava landscape at dusk. Not a named spa.",
+      is: "Myndskreyting af litlu einkalóni úr steini, gufandi í mosa- og hraunlandslagi í rökkri. Ekki nafngreindur baðstaður."
+    },
     name: { en: "A quiet lagoon soak", is: "Kyrr stund í lóni" },
     blurb: {
       en: "A reserved hour in warm water, after the day has thinned. Not tied to any named spa.",
@@ -166,6 +206,11 @@ LRI.experiences = [
   {
     id: "table",
     scene: "lodge",
+    image: "table.webp",
+    alt: {
+      en: "Illustrative image of a private dining table in a quiet house, set with simple food beside a fire and evening windows.",
+      is: "Myndskreyting af einkaborði í kyrru húsi, dukkuðu með einfaldri matseld við eld og kvöldglugga."
+    },
     name: { en: "A chef at the house", is: "Kokkur á húsinu" },
     blurb: {
       en: "A private table in your villa, built around Icelandic produce and the rhythm of the evening.",
@@ -175,6 +220,11 @@ LRI.experiences = [
   {
     id: "highlands-day",
     scene: "highlands",
+    image: "highlands.webp",
+    alt: {
+      en: "Illustrative aerial image of a fictional highland interior, with pale braided rivers and dark ridges.",
+      is: "Myndskreyting tekin úr lofti af skálduðu hálendi, með fölum kvíslótum ám og dökkum hryggjum."
+    },
     name: { en: "Highlands by air", is: "Hálendið úr lofti" },
     blurb: {
       en: "A carefully planned day into the interior, when weather allows, and a return before dusk.",
@@ -184,6 +234,11 @@ LRI.experiences = [
   {
     id: "lights",
     scene: "hero",
+    image: "lights.webp",
+    alt: {
+      en: "Illustrative night image of a quiet, unnamed hillside and still water under a soft aurora.",
+      is: "Myndskreyting að nóttu: kyrr, ónafngreind hæð og kyrrt vatn undir mjúkum norðurljósum."
+    },
     name: { en: "A night for the lights", is: "Nótt til ljósa" },
     blurb: {
       en: "A patient, private vigil when the sky is clear — no chase, no convoy, no spectacle.",
@@ -193,6 +248,11 @@ LRI.experiences = [
   {
     id: "horses",
     scene: "moss",
+    image: "horses.webp",
+    alt: {
+      en: "Illustrative image of Icelandic horses grazing in pasture at dusk, with no riders.",
+      is: "Myndskreyting af íslenskum hrossum í haga í rökkri, án knapa."
+    },
     name: { en: "Dusk on horseback", is: "Rökkurstund á hestbaki" },
     blurb: {
       en: "A short ride through coastal or valley pasture at the soft end of the day.",
@@ -238,6 +298,11 @@ LRI.lodges = [
     location: "west",
     guests: 16,
     scene: "lodge",
+    image: "hljod.webp",
+    alt: {
+      en: "Illustrative dusk image of a fictional low-profile lodge along a western shore.",
+      is: "Myndskreyting í rökkri af skálduðum lágum bústað meðfram vesturströnd."
+    },
     blurb: {
       en: "A sample lodge imagined for a long stay on the western shore — communal rooms, private suites, and a low profile in the landscape.",
       is: "Sýnishorn af lodge, hugsað fyrir langa dvöl við vesturströndina — sameiginleg rými, einkasvítur og lágt snið í landslaginu."
@@ -249,6 +314,11 @@ LRI.lodges = [
     location: "highlands",
     guests: 12,
     scene: "highlands",
+    image: "fjall.webp",
+    alt: {
+      en: "Illustrative image of a fictional highland lodge of stone and timber between ridges.",
+      is: "Myndskreyting af skálduðum hálendisbústað úr steini og viði milli hryggja."
+    },
     blurb: {
       en: "A sample highland lodge for a short season: fire, stone, and a view held between ridges.",
       is: "Sýnishorn af hálendis-lodge fyrir stutta vertíð: eldur, steinn og útsýni milli hryggja."
@@ -260,6 +330,11 @@ LRI.lodges = [
     location: "south-coast",
     guests: 20,
     scene: "coast",
+    image: "saela.webp",
+    alt: {
+      en: "Illustrative image of a fictional coastal lodge of stone and timber above a black-sand beach.",
+      is: "Myndskreyting af skálduðum strandbústað úr steini og viði ofan við svartan sand."
+    },
     blurb: {
       en: "A sample coastal lodge drawn for a house-party scale, still reserved in tone.",
       is: "Sýnishorn af strand-lodge í stærð húsveislu, sem þó heldur stilltum tóni."
@@ -313,4 +388,28 @@ LRI.scapeAria = function (name) {
   return LRI.lang === "is"
     ? "Abstrakt landslag fyrir " + name
     : "Abstract landscape for " + name;
+};
+
+LRI.escHtml = function (s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;");
+};
+
+LRI.photoAlt = function (item) {
+  if (item && item.alt) return LRI.tx(item.alt);
+  var n = item && item.name;
+  if (n && typeof n === "object") n = LRI.tx(n);
+  return LRI.scapeAria(n || "");
+};
+
+LRI.photoScene = function (item) {
+  var alt = LRI.escHtml(LRI.photoAlt(item));
+  if (item && item.image) {
+    return '<div class="scene"><img src="images/' + item.image + '" alt="' + alt + '" width="1600" height="1200"></div>' +
+      '<span class="illus-tag">' + LRI.t("tag.illustrative") + "</span>";
+  }
+  var scene = (item && item.scene) || "hero";
+  return '<div class="scene scene-' + scene + '" role="img" aria-label="' + alt + '"></div>';
 };

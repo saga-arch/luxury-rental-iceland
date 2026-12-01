@@ -5,7 +5,7 @@
   function render() {
     box.innerHTML = LRI.experiences.map(function (ex, i) {
       return '<article class="split reveal-on" id="' + ex.id + '" style="margin-bottom:80px;align-items:stretch">' +
-        '<div class="card-exp" style="min-height:340px"><div class="scene scene-' + ex.scene + '" role="img" aria-hidden="true"></div>' +
+        '<div class="card-exp" style="min-height:340px">' + LRI.photoScene(ex) +
         '<span class="sample-tag">' + LRI.t("tag.experience") + '</span></div>' +
         '<div style="display:flex;flex-direction:column;justify-content:center;padding:12px 0">' +
         '<span class="section-kicker">0' + (i + 1) + '</span>' +

@@ -150,7 +150,7 @@
     return (
       '<a class="card-villa reveal-on" href="villa.html?id=' + encodeURIComponent(villa.id) + '">' +
         '<div class="card-media">' +
-          '<div class="scene scene-' + villa.scene + '" role="img" aria-label="' + LRI.scapeAria(villa.name) + '"></div>' +
+          LRI.photoScene(villa) +
           '<span class="sample-tag">' + LRI.t("tag.listing") + '</span>' +
         '</div>' +
         '<div class="card-meta"><span>' + loc + '</span><span>' + LRI.guestLabel(villa.guests) + '</span></div>' +
