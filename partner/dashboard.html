@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="partner.titleDashboard">Partner dashboard — Luxury Rental Iceland</title>
+  <meta name="description" data-i18n-content="meta.default" content="Curated luxury rentals, private drivers and bespoke journeys in Iceland. A quiet-luxury preview.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/svg/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <script>
+    (function () {
+      try {
+        var l = localStorage.getItem("lri-lang");
+        if (l === "is" || l === "en") document.documentElement.setAttribute("lang", l);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="partner.css">
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="header-inner">
+      <a class="logo" href="../index.html">
+        <span class="logo-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <circle cx="16" cy="16" r="14.5" stroke="#C9B896" stroke-width="0.75"/>
+  <path d="M6 21 L12 11 L16 17 L21 9 L26 21" stroke="#C9B896" stroke-width="0.75" fill="none"/>
+  <path d="M6 21 H26" stroke="#C9B896" stroke-width="0.75"/>
+</svg></span>
+        <span class="logo-text"><span>Luxury Rental</span><em>Iceland</em></span>
+      </a>
+      <nav class="nav-desktop" data-i18n-aria="nav.primary" aria-label="Primary">
+        <a data-i18n="nav.villas" href="../villas.html">Villas</a>
+        <a data-i18n="nav.experiences" href="../experiences.html">Experiences</a>
+        <a data-i18n="nav.transport" href="../transport.html">Transport</a>
+        <a data-i18n="nav.lodges" href="../lodges.html">Lodges</a>
+        <a data-i18n="nav.journey" href="../trip.html">The Journey</a>
+        <a data-i18n="nav.about" href="../about.html">About</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-host" href="../list-property.html" data-i18n="nav.list">List your property</a>
+        <div class="lang-switch" role="group" data-i18n-aria="lang.group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="is" aria-pressed="false" lang="is">IS</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+        </div>
+        <a class="btn btn-sm" href="../contact.html" data-i18n="nav.enquire">Enquire</a>
+        <button class="menu-toggle" type="button" data-i18n-aria="nav.openMenu" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <a class="logo" href="../index.html">
+        <span class="logo-mark"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <circle cx="16" cy="16" r="14.5" stroke="#C9B896" stroke-width="0.75"/>
+  <path d="M6 21 L12 11 L16 17 L21 9 L26 21" stroke="#C9B896" stroke-width="0.75" fill="none"/>
+  <path d="M6 21 H26" stroke="#C9B896" stroke-width="0.75"/>
+</svg></span>
+        <span class="logo-text"><span>Luxury Rental</span><em>Iceland</em></span>
+      </a>
+      <button class="menu-close" type="button" data-i18n-aria="nav.closeMenu" aria-label="Close menu" data-i18n="nav.close">Close</button>
+    </div>
+    <nav data-i18n-aria="nav.mobile" aria-label="Mobile">
+        <a data-i18n="nav.villas" href="../villas.html">Villas</a>
+        <a data-i18n="nav.experiences" href="../experiences.html">Experiences</a>
+        <a data-i18n="nav.transport" href="../transport.html">Transport</a>
+        <a data-i18n="nav.lodges" href="../lodges.html">Lodges</a>
+        <a data-i18n="nav.journey" href="../trip.html">The Journey</a>
+        <a data-i18n="nav.about" href="../about.html">About</a>
+        <a href="../list-property.html" data-i18n="nav.list">List your property</a>
+        <a href="../contact.html" data-i18n="nav.enquire">Enquire</a>
+    </nav>
+    <p class="mobile-menu-foot" data-i18n="menu.foot">Curated luxury rentals · Preview</p>
+    <div class="mobile-menu-lang">
+        <div class="lang-switch" role="group" data-i18n-aria="lang.group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="is" aria-pressed="false" lang="is">IS</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true" lang="en">EN</button>
+        </div>
+    </div>
+  </div>
+
+  
+
+  <div class="demo-banner" role="status">
+    <span class="demo-badge" data-i18n="partner.demoBadge">Demo mode</span>
+    <span data-i18n="partner.demoText">Nothing is booked or charged. All listings, bookings and amounts shown here are sample data.</span>
+  </div>
+
+  <main id="pd-root" hidden>
+    <section class="pd-shell">
+      <div class="container">
+        <div class="pd-top">
+          <div>
+            <span class="eyebrow" data-i18n="partner.dashEyebrow">Partner area</span>
+            <h1 data-i18n="partner.dashTitle">Partner dashboard</h1>
+            <p class="who"><span data-i18n="partner.signedInAs">Signed in as</span> <strong id="pd-user"></strong></p>
+          </div>
+          <div class="pd-actions">
+            <button type="button" class="btn btn-sm" id="pd-reset" data-i18n="partner.reset">Reset demo data</button>
+            <button type="button" class="btn btn-sm" id="pd-signout" data-i18n="partner.signOut">Sign out</button>
+          </div>
+        </div>
+
+        <div class="pd-layout">
+          <nav class="pd-nav" data-i18n-aria="partner.sections" aria-label="Dashboard sections">
+            <button type="button" data-panel="listing" class="is-active" data-i18n="partner.navListing">Your listing</button>
+            <button type="button" data-panel="calendar" data-i18n="partner.navCalendar">Availability calendar</button>
+            <button type="button" data-panel="cancellation" data-i18n="partner.navCancel">Cancellation rules</button>
+            <button type="button" data-panel="bookings" data-i18n="partner.navBookings">Bookings</button>
+            <button type="button" data-panel="commission" data-i18n="partner.navCommission">Commission</button>
+            <button type="button" data-panel="channels" data-i18n="partner.navChannels">Channel manager</button>
+          </nav>
+
+          <div class="pd-content">
+            <!-- Listing -->
+            <section class="pd-panel is-active" id="panel-listing" data-panel-id="listing">
+              <div class="pd-panel-head">
+                <h2 data-i18n="partner.navListing">Your listing</h2>
+                <p data-i18n="partner.listingIntro">Edit how your house appears to guests. Changes are saved for your demo account in this browser only.</p>
+              </div>
+              <div class="pd-listing-grid">
+                <form class="pd-box" id="listing-form" novalidate>
+                  <div class="form-grid">
+                    <div class="field span-2">
+                      <label for="ls-name" data-i18n="partner.lsName">Listing name</label>
+                      <input id="ls-name" name="name" type="text" maxlength="80">
+                    </div>
+                    <div class="field">
+                      <label for="ls-region" data-i18n="partner.lsRegion">Region</label>
+                      <select id="ls-region" name="region"></select>
+                    </div>
+                    <div class="field">
+                      <label for="ls-price" data-i18n="partner.lsPrice">Price per night (ISK)</label>
+                      <input id="ls-price" name="price" type="number" min="0" step="1000" inputmode="numeric">
+                    </div>
+                    <div class="field span-2">
+                      <label for="ls-desc" data-i18n="partner.lsDesc">Description</label>
+                      <textarea id="ls-desc" name="description" maxlength="1200"></textarea>
+                    </div>
+                    <div class="field span-2">
+                      <label data-i18n="partner.lsPhotos">Photos</label>
+                      <div class="pd-photos" id="ls-photos"></div>
+                      <p class="pd-hint" data-i18n="partner.lsPhotosHint">Tap a photo to show or hide it. The first selected photo is the cover. Photos are illustrative sample images.</p>
+                    </div>
+                  </div>
+                  <div class="pd-form-actions">
+                    <button type="submit" class="btn btn-filled" data-i18n="partner.save">Save changes</button>
+                    <span class="pd-status" id="listing-status" role="status"></span>
+                  </div>
+                </form>
+                <aside class="pd-preview" aria-live="polite">
+                  <img id="pv-img" src="" alt="">
+                  <div class="pd-preview-body">
+                    <span class="kicker" id="pv-region"></span>
+                    <h3 id="pv-name"></h3>
+                    <p id="pv-desc"></p>
+                    <div class="pd-preview-price" id="pv-price"></div>
+                  </div>
+                </aside>
+              </div>
+            </section>
+
+            <!-- Calendar -->
+            <section class="pd-panel" id="panel-calendar" data-panel-id="calendar">
+              <div class="pd-panel-head">
+                <h2 data-i18n="partner.navCalendar">Availability calendar</h2>
+                <p data-i18n="partner.calIntro">Tap an open date to block it, and tap it again to open it. Dates with a sample booking cannot be changed.</p>
+              </div>
+              <div class="pd-box">
+                <div class="pd-cal-toolbar">
+                  <h3 id="cal-title"></h3>
+                  <div class="pd-cal-nav">
+                    <button type="button" id="cal-prev" data-i18n-aria="partner.prevMonth" aria-label="Previous month">‹</button>
+                    <button type="button" id="cal-next" data-i18n-aria="partner.nextMonth" aria-label="Next month">›</button>
+                  </div>
+                </div>
+                <div class="pd-cal-legend">
+                  <span><i class="pd-dot available"></i><span data-i18n="partner.calAvailable">Available</span></span>
+                  <span><i class="pd-dot blocked"></i><span data-i18n="partner.calBlocked">Blocked by you</span></span>
+                  <span><i class="pd-dot booked"></i><span data-i18n="partner.calBooked">Sample booking</span></span>
+                </div>
+                <div class="pd-cal" id="cal-grid"></div>
+                <p class="pd-status" id="cal-status" role="status" style="margin-top:14px;"></p>
+              </div>
+            </section>
+
+            <!-- Cancellation -->
+            <section class="pd-panel" id="panel-cancellation" data-panel-id="cancellation">
+              <div class="pd-panel-head">
+                <h2 data-i18n="partner.navCancel">Cancellation rules</h2>
+                <p data-i18n="partner.cancelIntro">You set your own cancellation rules, just as in the Booking.com extranet. Guests see these rules before they book.</p>
+              </div>
+              <form class="pd-box" id="cancel-form" novalidate>
+                <div class="pd-radio-group" id="cancel-presets"></div>
+                <div class="form-grid" style="margin-top:22px;">
+                  <div class="field">
+                    <label for="cx-days" data-i18n="partner.cxFreeDays">Free cancellation until (days before arrival)</label>
+                    <input id="cx-days" name="freeDays" type="number" min="0" max="365" step="1">
+                  </div>
+                  <div class="field">
+                    <label for="cx-late" data-i18n="partner.cxLateFee">Fee for later cancellation (% of stay)</label>
+                    <input id="cx-late" name="lateFee" type="number" min="0" max="100" step="1">
+                  </div>
+                  <div class="field">
+                    <label for="cx-noshow" data-i18n="partner.cxNoShow">No-show fee (% of stay)</label>
+                    <input id="cx-noshow" name="noShowFee" type="number" min="0" max="100" step="1">
+                  </div>
+                  <div class="field">
+                    <label for="cx-nr-discount" data-i18n="partner.cxNrDiscount">Discount on non-refundable rate (%)</label>
+                    <input id="cx-nr-discount" name="nonRefundableDiscount" type="number" min="0" max="50" step="1">
+                  </div>
+                  <div class="field span-2">
+                    <label class="check"><input type="checkbox" id="cx-nr" name="nonRefundableOffered"><span data-i18n="partner.cxNrOffer">Also offer a non-refundable rate</span></label>
+                  </div>
+                </div>
+                <p class="pd-note" id="cancel-summary" style="margin-top:22px;"></p>
+                <div class="pd-form-actions">
+                  <button type="submit" class="btn btn-filled" data-i18n="partner.save">Save changes</button>
+                  <span class="pd-status" id="cancel-status" role="status"></span>
+                </div>
+              </form>
+            </section>
+
+            <!-- Bookings -->
+            <section class="pd-panel" id="panel-bookings" data-panel-id="bookings">
+              <div class="pd-panel-head">
+                <h2 data-i18n="partner.navBookings">Bookings</h2>
+                <p data-i18n="partner.bookingsIntro">Sample bookings for your demo account. No real guest has booked anything here.</p>
+              </div>
+              <div class="pd-box pd-table-wrap">
+                <table class="pd-table" id="bookings-table"></table>
+              </div>
+            </section>
+
+            <!-- Commission -->
+            <section class="pd-panel" id="panel-commission" data-panel-id="commission">
+              <div class="pd-panel-head">
+                <h2 data-i18n="partner.navCommission">Commission</h2>
+                <p data-i18n="partner.commIntro">Our commission at launch. We never hold your guests' money: guests pay you directly, and we send you a commission invoice.</p>
+              </div>
+              <div class="pd-comm-grid">
+                <article class="pd-comm-card">
+                  <div class="pct">10%</div>
+                  <h3 data-i18n="partner.commNormalTitle">Normal bookings</h3>
+                  <p data-i18n="partner.commNormalBody">Within your own cancellation policy. Invoiced after the stay.</p>
+                </article>
+                <article class="pd-comm-card">
+                  <div class="pct">8%</div>
+                  <h3 data-i18n="partner.commNrTitle">Non-refundable bookings</h3>
+                  <p data-i18n="partner.commPaidBody">Invoiced once the payment has reached you.</p>
+                </article>
+                <article class="pd-comm-card">
+                  <div class="pct">7%</div>
+                  <h3 data-i18n="partner.commPkgTitle">Non-refundable packages</h3>
+                  <p data-i18n="partner.commPaidBody">Invoiced once the payment has reached you.</p>
+                </article>
+              </div>
+              <div class="pd-box pd-table-wrap">
+                <h3 data-i18n="partner.commTableTitle">Commission on your sample bookings</h3>
+                <table class="pd-table" id="comm-table"></table>
+              </div>
+            </section>
+
+            <!-- Channels -->
+            <section class="pd-panel" id="panel-channels" data-panel-id="channels">
+              <div class="pd-panel-head">
+                <h2 data-i18n="partner.channelsTitle">Connect your channel manager</h2>
+                <p data-i18n="partner.channelsIntro">Keep your calendar and prices in sync with the channel manager you already use. These connections are coming soon.</p>
+              </div>
+              <div class="pd-chan-grid">
+                <article class="pd-chan"><h3>Beds24</h3><p data-i18n="partner.chanBody">Sync availability, prices and bookings automatically.</p><span class="pd-tag" data-i18n="partner.comingSoon">Coming soon</span></article>
+                <article class="pd-chan"><h3>Smoobu</h3><p data-i18n="partner.chanBody">Sync availability, prices and bookings automatically.</p><span class="pd-tag" data-i18n="partner.comingSoon">Coming soon</span></article>
+                <article class="pd-chan"><h3>Lodgify</h3><p data-i18n="partner.chanBody">Sync availability, prices and bookings automatically.</p><span class="pd-tag" data-i18n="partner.comingSoon">Coming soon</span></article>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text"><span>Luxury Rental</span><em>Iceland</em></span>
+        <p data-i18n="footer.blurb">A quiet-luxury platform for private villas, signature experiences and bespoke journeys in Iceland. This site is a design preview.</p>
+      </div>
+      <div>
+        <h4 data-i18n="footer.explore">Explore</h4>
+        <ul>
+          <li><a data-i18n="nav.villas" href="../villas.html">Villas</a></li>
+          <li><a data-i18n="nav.experiences" href="../experiences.html">Experiences</a></li>
+          <li><a data-i18n="nav.transport" href="../transport.html">Transport</a></li>
+          <li><a data-i18n="nav.lodges" href="../lodges.html">Lodges</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.plan">Plan</h4>
+        <ul>
+          <li><a href="../trip.html" data-i18n="footer.trip">Build your trip</a></li>
+          <li><a href="../list-property.html" data-i18n="nav.list">List your property</a></li>
+          <li><a href="./" data-i18n="footer.partner">Partner sign-in (demo)</a></li>
+          <li><a href="../contact.html" data-i18n="footer.enquiry">Enquiry</a></li>
+          <li><a href="../about.html" data-i18n="nav.about">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="footer.note">Note</h4>
+        <ul>
+          <li><a href="mailto:saga@rekstrarlausnir.is">saga@rekstrarlausnir.is</a></li>
+          <li><p data-i18n="footer.noteBody" style="color:var(--ivory-dim);font-size:14px;font-weight:300;max-width:28ch;">Payments and partner houses will be added when the platform is ready.</p></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span data-i18n="footer.copyright">Luxury Rental Iceland · 2026</span>
+      <span class="preview-note" data-i18n="footer.sample">All villas, lodges, rates and journeys shown here are sample content.</span>
+    </div>
+  </footer>
+
+
+  <script src="../js/i18n.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="accounts.js"></script>
+  <script src="demo-data.js"></script>
+  <script src="auth.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>
