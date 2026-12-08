@@ -52,13 +52,57 @@
     if (n === 4) renderReview();
   }
 
+  /* Accommodation / service choice: hidden fields are skipped for validation and submission. */
+  var kind = "accommodation";
+  function isHiddenByKind(el) {
+    var box = el.closest("[data-kind]");
+    return !!box && box.hidden;
+  }
+
   function requiredIn(panel) {
     var missing = [];
     panel.querySelectorAll("[required]").forEach(function (el) {
+      if (isHiddenByKind(el)) return;
       if (!String(el.value || "").trim()) missing.push(el);
     });
     return missing;
   }
+
+  var SERVICE_CATEGORY_KEYS = {
+    chef: "partner.cat.chef",
+    driver: "partner.cat.driver",
+    boat: "partner.cat.boat",
+    flight: "partner.cat.flight",
+    tour: "partner.cat.tour"
+  };
+
+  function setKey(el, key) {
+    if (!el) return;
+    el.setAttribute("data-i18n", key);
+    el.textContent = LRI.t(key);
+  }
+
+  function applyKind() {
+    var svc = kind === "service";
+    form.setAttribute("data-kind", kind);
+    form.querySelectorAll("[data-kind]").forEach(function (box) {
+      box.hidden = box.getAttribute("data-kind") !== kind;
+    });
+    var step1 = root.querySelector('.wizard-step[data-step="1"] strong');
+    var step2 = root.querySelector('.wizard-step[data-step="2"] strong');
+    setKey(step1, svc ? "host.stepService" : "host.step1");
+    setKey(step2, svc ? "host.stepIncluded" : "host.step2");
+    var nameLabel = form.querySelector('label[for="hp-name"]');
+    setKey(nameLabel, svc ? "host.svName" : "host.name");
+  }
+
+  form.querySelectorAll('input[name="listingKind"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      if (!r.checked) return;
+      kind = r.value === "service" ? "service" : "accommodation";
+      applyKind();
+    });
+  });
 
   function goNext() {
     var panel = root.querySelector('.wizard-panel[data-step="' + step + '"]');
@@ -75,9 +119,16 @@
     var features = Array.from(form.querySelectorAll('input[name="features"]:checked')).map(function (el) {
       return el.value;
     });
+    var svc = kind === "service";
     return {
+      listingKind: kind,
       propertyName: form.propertyName.value.trim(),
-      propertyType: form.propertyType.value,
+      propertyType: svc ? "" : form.propertyType.value,
+      serviceCategory: svc ? form.serviceCategory.value : "",
+      duration: svc ? form.duration.value.trim() : "",
+      priceUnit: svc ? form.priceUnit.value : "",
+      included: svc ? form.included.value.trim() : "",
+      meetingPoint: svc ? form.meetingPoint.value.trim() : "",
       region: form.region.value,
       bedrooms: form.bedrooms.value,
       beds: form.beds.value,
@@ -108,7 +159,17 @@
       price = (d.priceFrom || "—") + " – " + (d.priceTo || "—");
       price += LRI.lang === "is" ? " kr." : " ISK";
     }
-    var rows = [
+    var rows = [[LRI.t("host.kind"), LRI.t(d.listingKind === "service" ? "host.kindService" : "host.kindAccommodation")]];
+    if (d.listingKind === "service") {
+      rows = rows.concat([
+        [LRI.t("host.svName"), d.propertyName || "—"],
+        [LRI.t("host.svCategory"), d.serviceCategory ? LRI.t(SERVICE_CATEGORY_KEYS[d.serviceCategory]) : "—"],
+        [LRI.t("host.region"), d.region ? LRI.locationLabel(d.region) : "—"],
+        [LRI.t("host.svDuration"), d.duration || "—"],
+        [LRI.t("host.maxGuests"), d.maxGuests || "—"]
+      ]);
+    } else {
+      rows = rows.concat([
       [LRI.t("host.name"), d.propertyName || "—"],
       [LRI.t("host.type"), d.propertyType ? LRI.t(TYPE_KEYS[d.propertyType]) : "—"],
       [LRI.t("host.region"), d.region ? LRI.locationLabel(d.region) : "—"],
@@ -116,7 +177,10 @@
       [LRI.t("host.beds"), d.beds || "—"],
       [LRI.t("host.baths"), d.baths || "—"],
       [LRI.t("host.maxGuests"), d.maxGuests || "—"],
-      [LRI.t("host.size"), d.sizeM2 ? d.sizeM2 + " m²" : "—"],
+      [LRI.t("host.size"), d.sizeM2 ? d.sizeM2 + " m²" : "—"]
+      ]);
+    }
+    rows = rows.concat([
       [LRI.t("host.features"), featLabels.length ? featLabels.join(", ") : "—"],
       [LRI.t("host.description"), d.description || "—"],
       [LRI.t("host.price"), price || "—"],
@@ -124,7 +188,15 @@
       [LRI.t("host.photos"), d.photos.length ? d.photos.join(", ") : LRI.t("host.photosEmpty")],
       [LRI.t("host.hostName"), d.hostName || "—"],
       [LRI.t("host.hostEmail"), d.hostEmail || "—"]
-    ];
+    ]);
+    if (d.listingKind === "service") {
+      var fi = rows.findIndex(function (r) { return r[0] === LRI.t("host.features"); });
+      if (fi !== -1) rows.splice(fi, 1,
+        [LRI.t("host.svIncluded"), d.included || "—"],
+        [LRI.t("host.svMeeting"), d.meetingPoint || "—"]);
+      var pi = rows.findIndex(function (r) { return r[0] === LRI.t("host.price"); });
+      if (pi !== -1 && d.priceUnit) rows[pi][0] = LRI.t(d.priceUnit === "group" ? "partner.svPriceGroup" : "partner.svPricePerson");
+    }
     list.innerHTML = rows.map(function (r) {
       return '<li><span class="k">' + r[0] + '</span><span class="v">' + r[1] + "</span></li>";
     }).join("");
@@ -204,7 +276,29 @@
     if (payload.priceFrom || payload.priceTo) {
       price = (payload.priceFrom || "—") + " – " + (payload.priceTo || "—") + " ISK";
     }
-    var lines = [
+    var svc = payload.listingKind === "service";
+    var catLabel = svc && SERVICE_CATEGORY_KEYS[payload.serviceCategory] ? LRI.t(SERVICE_CATEGORY_KEYS[payload.serviceCategory]) : payload.serviceCategory;
+    var unitLabel = payload.priceUnit === "group" ? "per group" : "per person";
+    var lines = svc ? [
+      "Listing type: Service",
+      "Service: " + (payload.propertyName || "—"),
+      "Service category: " + (catLabel || "—"),
+      "Region: " + (regionLabel || "—"),
+      "Duration: " + (payload.duration || "—"),
+      "Max guests: " + (payload.maxGuests || "—"),
+      "What's included: " + (payload.included || "—"),
+      "Meeting point or area served: " + (payload.meetingPoint || "—"),
+      "Price range (" + unitLabel + "): " + (price || "—"),
+      "Availability season: " + (seasonLabel || "—"),
+      "Photo filenames (not uploaded): " + (payload.photos.length ? payload.photos.join(", ") : "none"),
+      "",
+      "Description:",
+      payload.description || "—",
+      "",
+      "Host: " + (payload.hostName || "—"),
+      "Host email: " + (payload.hostEmail || "—")
+    ] : [
+      "Listing type: Accommodation",
       "Property: " + (payload.propertyName || "—"),
       "Type: " + (typeLabel || "—"),
       "Region: " + (regionLabel || "—"),
@@ -224,8 +318,9 @@
       "Host: " + (payload.hostName || "—"),
       "Host email: " + (payload.hostEmail || "—")
     ];
-    return {
-      _subject: "Luxury Rental Iceland — property listing",
+    var fields = {
+      _subject: svc ? "Luxury Rental Iceland — service listing" : "Luxury Rental Iceland — property listing",
+      listingKind: svc ? "Service" : "Accommodation",
       name: payload.hostName,
       email: payload.hostEmail,
       propertyName: payload.propertyName,
@@ -242,6 +337,14 @@
       photos: payload.photos.join(", "),
       message: lines.join("\n")
     };
+    if (svc) {
+      fields.serviceCategory = catLabel || "";
+      fields.duration = payload.duration;
+      fields.priceUnit = unitLabel;
+      fields.included = payload.included;
+      fields.meetingPoint = payload.meetingPoint;
+    }
+    return fields;
   }
 
   form.addEventListener("submit", function (e) {
@@ -272,7 +375,9 @@
   });
 
   renderPhotos();
+  applyKind();
   document.addEventListener("lri:langchange", function () {
+    applyKind();
     renderPhotos();
     if (step === 4) renderReview();
   });

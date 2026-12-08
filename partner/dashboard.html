@@ -95,7 +95,15 @@
           <div>
             <span class="eyebrow" data-i18n="partner.dashEyebrow">Partner area</span>
             <h1 data-i18n="partner.dashTitle">Partner dashboard</h1>
-            <p class="who"><span data-i18n="partner.signedInAs">Signed in as</span> <strong id="pd-user"></strong></p>
+            <p class="who"><span data-i18n="partner.signedInAs">Signed in as</span> <strong id="pd-user"></strong> <span class="pd-type-badge" id="pd-type-badge"></span></p>
+          </div>
+          <div class="pd-mode" id="pd-mode" hidden>
+            <span class="pd-mode-label" id="pd-mode-label" data-i18n="partner.modeLabel">Dashboard mode</span>
+            <div class="pd-mode-switch" role="group" aria-labelledby="pd-mode-label">
+              <button type="button" data-mode="accommodation" aria-pressed="true" data-i18n="partner.modeAccommodation">Accommodation</button>
+              <button type="button" data-mode="service" aria-pressed="false" data-i18n="partner.modeService">Service</button>
+            </div>
+            <p class="pd-hint" data-i18n="partner.modeHint">Switch between the accommodation and service dashboards to try both.</p>
           </div>
           <div class="pd-actions">
             <button type="button" class="btn btn-sm" id="pd-reset" data-i18n="partner.reset">Reset demo data</button>
@@ -110,7 +118,7 @@
             <button type="button" data-panel="cancellation" data-i18n="partner.navCancel">Cancellation rules</button>
             <button type="button" data-panel="bookings" data-i18n="partner.navBookings">Bookings</button>
             <button type="button" data-panel="commission" data-i18n="partner.navCommission">Commission</button>
-            <button type="button" data-panel="channels" data-i18n="partner.navChannels">Channel manager</button>
+            <button type="button" data-panel="channels" data-mode-only="accommodation" data-i18n="partner.navChannels">Channel manager</button>
           </nav>
 
           <div class="pd-content">
@@ -127,6 +135,10 @@
                       <label for="ls-name" data-i18n="partner.lsName">Listing name</label>
                       <input id="ls-name" name="name" type="text" maxlength="80">
                     </div>
+                    <div class="field span-2" data-mode-only="service">
+                      <label for="sv-category" data-i18n="partner.svCategory">Service category</label>
+                      <select id="sv-category" name="category"></select>
+                    </div>
                     <div class="field">
                       <label for="ls-region" data-i18n="partner.lsRegion">Region</label>
                       <select id="ls-region" name="region"></select>
@@ -134,6 +146,46 @@
                     <div class="field">
                       <label for="ls-price" data-i18n="partner.lsPrice">Price per night (ISK)</label>
                       <input id="ls-price" name="price" type="number" min="0" step="1000" inputmode="numeric">
+                    </div>
+                    <div class="field" data-mode-only="service">
+                      <label for="sv-unit" data-i18n="partner.svPriceUnit">Price is charged</label>
+                      <select id="sv-unit" name="priceUnit"></select>
+                    </div>
+                    <div class="field" data-mode-only="service">
+                      <label for="sv-duration" data-i18n="partner.svDuration">Duration</label>
+                      <input id="sv-duration" name="duration" type="text" maxlength="80">
+                    </div>
+                    <div class="field" data-mode-only="service">
+                      <label for="sv-gmin" data-i18n="partner.svGroupMin">Minimum group size</label>
+                      <input id="sv-gmin" name="groupMin" type="number" min="1" step="1" inputmode="numeric">
+                    </div>
+                    <div class="field" data-mode-only="service">
+                      <label for="sv-gmax" data-i18n="partner.svGroupMax">Maximum group size</label>
+                      <input id="sv-gmax" name="groupMax" type="number" min="1" step="1" inputmode="numeric">
+                    </div>
+                    <div class="field span-2" data-mode-only="service">
+                      <label for="sv-meet" data-i18n="partner.svMeeting">Meeting point or area served</label>
+                      <input id="sv-meet" name="meetingPoint" type="text" maxlength="200">
+                    </div>
+                    <div class="field span-2" data-mode-only="service">
+                      <label for="sv-incl" data-i18n="partner.svIncluded">What's included</label>
+                      <textarea id="sv-incl" name="included" maxlength="800" style="height:100px;"></textarea>
+                    </div>
+                    <div class="field" data-mode-only="accommodation">
+                      <label for="ls-bedrooms" data-i18n="partner.lsBedrooms">Bedrooms</label>
+                      <input id="ls-bedrooms" name="bedrooms" type="number" min="0" step="1" inputmode="numeric">
+                    </div>
+                    <div class="field" data-mode-only="accommodation">
+                      <label for="ls-beds" data-i18n="partner.lsBeds">Beds</label>
+                      <input id="ls-beds" name="beds" type="number" min="0" step="1" inputmode="numeric">
+                    </div>
+                    <div class="field" data-mode-only="accommodation">
+                      <label for="ls-baths" data-i18n="partner.lsBaths">Bathrooms</label>
+                      <input id="ls-baths" name="baths" type="number" min="0" step="1" inputmode="numeric">
+                    </div>
+                    <div class="field span-2" data-mode-only="accommodation">
+                      <label data-i18n="partner.lsAmenities">Amenities</label>
+                      <div class="check-grid pd-checks" id="ls-amenities"></div>
                     </div>
                     <div class="field span-2">
                       <label for="ls-desc" data-i18n="partner.lsDesc">Description</label>
@@ -155,6 +207,7 @@
                   <div class="pd-preview-body">
                     <span class="kicker" id="pv-region"></span>
                     <h3 id="pv-name"></h3>
+                    <p class="pd-preview-specs" id="pv-specs"></p>
                     <p id="pv-desc"></p>
                     <div class="pd-preview-price" id="pv-price"></div>
                   </div>
@@ -182,6 +235,11 @@
                   <span><i class="pd-dot booked"></i><span data-i18n="partner.calBooked">Sample booking</span></span>
                 </div>
                 <div class="pd-cal" id="cal-grid"></div>
+                <div class="pd-slots" id="sv-slots" data-mode-only="service" hidden>
+                  <h3 id="sv-slots-title"></h3>
+                  <p class="pd-hint" data-i18n="partner.slotHint">Tap a time slot to open or close it. Slots with a sample booking cannot be changed.</p>
+                  <div class="pd-slot-list" id="sv-slot-list"></div>
+                </div>
                 <p class="pd-status" id="cal-status" role="status" style="margin-top:14px;"></p>
               </div>
             </section>
@@ -264,7 +322,7 @@
             </section>
 
             <!-- Channels -->
-            <section class="pd-panel" id="panel-channels" data-panel-id="channels">
+            <section class="pd-panel" id="panel-channels" data-panel-id="channels" data-mode-only="accommodation">
               <div class="pd-panel-head">
                 <h2 data-i18n="partner.channelsTitle">Connect your channel manager</h2>
                 <p data-i18n="partner.channelsIntro">Keep your calendar and prices in sync with the channel manager you already use. These connections are coming soon.</p>

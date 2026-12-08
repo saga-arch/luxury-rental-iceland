@@ -64,20 +64,37 @@ window.LRIPartnerAuth = (function () {
     try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
   }
 
+  function isObj(o) { return o && typeof o === "object" && !Array.isArray(o); }
+
+  /* Fill missing fields of a section from its defaults (shallow per part). */
+  function mergeSection(base, saved) {
+    if (!isObj(saved)) return base;
+    var out = Object.assign({}, base, saved);
+    ["listing", "cancellation"].forEach(function (k) {
+      out[k] = Object.assign({}, base[k], isObj(saved[k]) ? saved[k] : {});
+    });
+    return out;
+  }
+
   function loadData(username) {
     var base = window.LRI_PARTNER_DEMO.defaults(username);
     try {
       var raw = localStorage.getItem(DATA_PREFIX + username);
       if (!raw) return base;
       var saved = JSON.parse(raw);
-      if (!saved || saved.version !== 1) return base;
-      // Merge shallowly so new default fields appear.
-      ["listing", "cancellation"].forEach(function (k) {
-        saved[k] = Object.assign({}, base[k], saved[k] || {});
-      });
-      if (!Array.isArray(saved.blocked)) saved.blocked = base.blocked;
-      if (!Array.isArray(saved.bookings)) saved.bookings = base.bookings;
-      return saved;
+      if (!isObj(saved)) return base;
+      if (saved.version === 1) {
+        // v1 stored only the accommodation listing, calendar, bookings and rules.
+        base.accommodation = mergeSection(base.accommodation, saved);
+        return base;
+      }
+      if (saved.version !== 2) return base;
+      base.accommodation = mergeSection(base.accommodation, saved.accommodation);
+      base.service = mergeSection(base.service, saved.service);
+      if (!Array.isArray(base.accommodation.blocked)) base.accommodation.blocked = [];
+      if (!Array.isArray(base.service.blockedSlots)) base.service.blockedSlots = [];
+      if (saved.activeMode === "service" || saved.activeMode === "accommodation") base.activeMode = saved.activeMode;
+      return base;
     } catch (e) { return base; }
   }
 

@@ -8,6 +8,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="partner/partner.css">
   <script>
     (function () {
       try {
@@ -125,12 +126,19 @@
           <form id="host-form" novalidate>
               <input class="hp-trap" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="wizard-panel is-active" data-step="1">
+              <div class="kind-choice" role="radiogroup" aria-labelledby="hp-kind-label">
+                <span class="section-kicker" id="hp-kind-label" data-i18n="host.kindLabel">What would you like to list?</span>
+                <div class="kind-options">
+                  <label class="kind-option"><input type="radio" name="listingKind" value="accommodation" checked><span data-i18n="host.kindAccommodation">Accommodation</span><small data-i18n="host.kindAccommodationSub">Villa, lodge or apartment</small></label>
+                  <label class="kind-option"><input type="radio" name="listingKind" value="service"><span data-i18n="host.kindService">Service</span><small data-i18n="host.kindServiceSub">Chef, driver, boat, flight or tour</small></label>
+                </div>
+              </div>
               <div class="form-grid">
                 <div class="field span-2">
                   <label for="hp-name" data-i18n="host.name">Property name</label>
                   <input id="hp-name" name="propertyName" type="text" required data-i18n-placeholder="host.namePh" placeholder="The name guests would see" autocomplete="off">
                 </div>
-                <div class="field">
+                <div class="field" data-kind="accommodation">
                   <label for="hp-type" data-i18n="host.type">Property type</label>
                   <select id="hp-type" name="propertyType" required>
                     <option value="" data-i18n="host.typeSelect">Choose a type</option>
@@ -139,6 +147,17 @@
                     <option value="glass" data-i18n="host.typeGlass">Glass house</option>
                     <option value="cabin" data-i18n="host.typeCabin">Cabin</option>
                     <option value="apartment" data-i18n="host.typeApartment">Apartment</option>
+                  </select>
+                </div>
+                <div class="field" data-kind="service" hidden>
+                  <label for="hp-sv-category" data-i18n="host.svCategory">Service category</label>
+                  <select id="hp-sv-category" name="serviceCategory">
+                    <option value="" data-i18n="host.svCategorySelect">Choose a category</option>
+                    <option value="chef" data-i18n="partner.cat.chef">Private chef</option>
+                    <option value="driver" data-i18n="partner.cat.driver">Driver / transport</option>
+                    <option value="boat" data-i18n="partner.cat.boat">Boat or yacht trip</option>
+                    <option value="flight" data-i18n="partner.cat.flight">Helicopter / scenic flight</option>
+                    <option value="tour" data-i18n="partner.cat.tour">Tour / experience</option>
                   </select>
                 </div>
                 <div class="field">
@@ -154,23 +173,27 @@
                     <option value="highlands" data-i18n="loc.highlands">Highlands</option>
                   </select>
                 </div>
-                <div class="field">
+                <div class="field" data-kind="accommodation">
                   <label for="hp-bedrooms" data-i18n="host.bedrooms">Bedrooms</label>
                   <input id="hp-bedrooms" name="bedrooms" type="number" min="0" step="1" required>
                 </div>
-                <div class="field">
+                <div class="field" data-kind="accommodation">
                   <label for="hp-beds" data-i18n="host.beds">Beds</label>
                   <input id="hp-beds" name="beds" type="number" min="0" step="1" required>
                 </div>
-                <div class="field">
+                <div class="field" data-kind="accommodation">
                   <label for="hp-baths" data-i18n="host.baths">Bathrooms</label>
                   <input id="hp-baths" name="baths" type="number" min="0" step="1" required>
+                </div>
+                <div class="field" data-kind="service" hidden>
+                  <label for="hp-sv-duration" data-i18n="host.svDuration">Duration</label>
+                  <input id="hp-sv-duration" name="duration" type="text" maxlength="80" data-i18n-placeholder="host.svDurationPh" placeholder="For example 3 hours or a full day">
                 </div>
                 <div class="field">
                   <label for="hp-guests" data-i18n="host.maxGuests">Maximum guests</label>
                   <input id="hp-guests" name="maxGuests" type="number" min="1" step="1" required>
                 </div>
-                <div class="field">
+                <div class="field" data-kind="accommodation">
                   <label for="hp-size" data-i18n="host.size">Size (m²)</label>
                   <input id="hp-size" name="sizeM2" type="number" min="0" step="1">
                 </div>
@@ -183,7 +206,7 @@
 
             <div class="wizard-panel" data-step="2">
               <p class="section-intro" style="margin-bottom:16px" data-i18n="host.features">Luxury features</p>
-              <div class="check-grid" id="feature-grid">
+              <div class="check-grid" id="feature-grid" data-kind="accommodation">
                 <label class="check"><input type="checkbox" name="features" value="hot-tub"><span data-i18n="host.featHotTub">Hot tub</span></label>
                 <label class="check"><input type="checkbox" name="features" value="sauna"><span data-i18n="host.featSauna">Sauna</span></label>
                 <label class="check"><input type="checkbox" name="features" value="chef-kitchen"><span data-i18n="host.featChef">Private chef kitchen</span></label>
@@ -196,6 +219,16 @@
                 <label class="check"><input type="checkbox" name="features" value="private-lagoon"><span data-i18n="host.featLagoon">Private lagoon</span></label>
                 <label class="check"><input type="checkbox" name="features" value="fireplace"><span data-i18n="host.featFire">Fireplace</span></label>
                 <label class="check"><input type="checkbox" name="features" value="cinema"><span data-i18n="host.featCinema">Screening room</span></label>
+              </div>
+              <div class="form-grid" data-kind="service" hidden>
+                <div class="field span-2">
+                  <label for="hp-sv-included" data-i18n="host.svIncluded">What's included</label>
+                  <textarea id="hp-sv-included" name="included" data-i18n-placeholder="host.svIncludedPh" placeholder="For example chef, menu, ingredients, equipment or crew"></textarea>
+                </div>
+                <div class="field span-2">
+                  <label for="hp-sv-meet" data-i18n="host.svMeeting">Meeting point or area served</label>
+                  <input id="hp-sv-meet" name="meetingPoint" type="text" maxlength="200">
+                </div>
               </div>
               <div class="form-grid" style="margin-top:28px">
                 <div class="field span-2">
@@ -211,6 +244,13 @@
 
             <div class="wizard-panel" data-step="3">
               <div class="form-grid">
+                <div class="field span-2" data-kind="service" hidden>
+                  <label for="hp-sv-unit" data-i18n="host.svPriceUnit">Price is charged</label>
+                  <select id="hp-sv-unit" name="priceUnit">
+                    <option value="person" data-i18n="partner.unit.person">Per person</option>
+                    <option value="group" data-i18n="partner.unit.group">Per group</option>
+                  </select>
+                </div>
                 <div class="field">
                   <label for="hp-price-from" data-i18n="host.priceFrom">From (ISK)</label>
                   <input id="hp-price-from" name="priceFrom" type="number" min="0" step="1000">

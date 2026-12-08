@@ -276,12 +276,74 @@
 .pd-radio strong { display: block; color: var(--ivory); font-weight: 500; }
 .pd-radio span span { color: var(--ivory-muted); font-weight: 300; font-size: 14px; }
 
+/* Partner-type modes (accommodation / service) */
+body[data-pd-mode="accommodation"] [data-mode-only="service"],
+body[data-pd-mode="service"] [data-mode-only="accommodation"] { display: none !important; }
+#pd-mode[hidden] { display: none !important; }
+
+.pd-mode { display: grid; gap: 8px; justify-items: start; }
+.pd-mode-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); }
+.pd-mode-switch {
+  display: inline-flex;
+  border: 1px solid var(--gold-line);
+  background: var(--obsidian-2);
+}
+.pd-mode-switch button {
+  padding: 11px 22px;
+  color: var(--ivory-muted);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.3s, background 0.3s;
+}
+.pd-mode-switch button + button { border-left: 1px solid var(--gold-line); }
+.pd-mode-switch button:hover, .pd-mode-switch button:focus-visible { color: var(--ivory); outline: none; }
+.pd-mode-switch button[aria-pressed="true"] { background: var(--gold); color: var(--obsidian); font-weight: 500; }
+.pd-mode .pd-hint { margin-top: 0; max-width: 36ch; }
+.pd-type-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 10px;
+  border: 1px solid var(--gold-line);
+  color: var(--gold-bright);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.pd-type-badge:empty { display: none; }
+.pd-checks { margin-top: 4px; }
+.pd-preview-specs { color: var(--gold) !important; font-size: 12px !important; letter-spacing: 0.08em; margin-bottom: 8px; }
+.pd-preview-specs:empty { display: none; }
+
+/* Service time slots */
+.pd-slots { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--gold-line); }
+.pd-slots h3 { font-size: 24px; margin-bottom: 4px; }
+.pd-slot-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.pd-slot {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid rgba(243,239,230,0.08);
+  background: var(--obsidian-3);
+  color: var(--ivory);
+  text-align: left;
+}
+.pd-slot:hover:not([disabled]) { border-color: var(--gold-line); }
+.pd-slot .tm { font-family: var(--font-serif); font-size: 24px; line-height: 1; }
+.pd-slot .st { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ivory-dim); }
+.pd-slot.is-blocked { background: repeating-linear-gradient(135deg, rgba(243,239,230,0.07) 0 6px, var(--obsidian-3) 6px 12px); }
+.pd-slot.is-booked { background: rgba(201,184,150,0.22); border-color: var(--gold-line); cursor: default; }
+.pd-slot.is-booked .st { color: var(--gold-bright); }
+.pd-day.is-selected { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.pd-day.is-partial .s { color: var(--ivory-muted); }
+
 @media (max-width: 960px) {
   .partner-signin-grid, .pd-layout, .pd-listing-grid { grid-template-columns: 1fr; }
   .pd-nav { position: static; grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; border-left: 0; border-bottom: 1px solid var(--gold-line); }
   .pd-nav button { border-left: 0; border-bottom: 2px solid transparent; margin-left: 0; white-space: nowrap; }
   .pd-nav button.is-active { border-bottom-color: var(--gold); }
   .pd-comm-grid, .pd-chan-grid { grid-template-columns: 1fr; }
+  .pd-mode { order: 3; width: 100%; }
 }
 @media (max-width: 640px) {
   .partner-card { padding: 28px 20px; }
@@ -291,4 +353,20 @@
   .pd-day .n { font-size: 16px; }
   .pd-day .s { display: none; }
   .pd-photos { grid-template-columns: repeat(2, 1fr); }
+  .pd-slot-list, .pd-checks { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Public "List your property" form: accommodation / service choice */
+.kind-choice { margin-bottom: 28px; }
+.kind-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.kind-option {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 12px; row-gap: 2px; align-items: center;
+  border: 1px solid var(--gold-line); padding: 16px 18px; cursor: pointer;
+  transition: border-color 0.3s, background 0.3s;
+}
+.kind-option input { grid-row: 1 / span 2; accent-color: var(--gold); width: 16px; height: 16px; }
+.kind-option span { color: var(--ivory); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; }
+.kind-option small { color: var(--ivory-dim); font-size: 13px; font-weight: 300; }
+.kind-option:hover, .kind-option:has(input:checked) { border-color: var(--gold); background: var(--gold-dim); }
+[data-kind][hidden] { display: none !important; }
+@media (max-width: 640px) { .kind-options { grid-template-columns: 1fr; } }
