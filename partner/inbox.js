@@ -44,7 +44,7 @@
     $("ib-user").textContent = me.label + " (" + me.username + ")";
     $("ib-title").setAttribute("data-q", me.role === "admin" ? "adminTitle" : "title"); LRIQ.apply();
     if (me.type === "accommodation") { $("ib-main").innerHTML = '<p class="ib-note">' + LRIQ.t("accOnly") + "</p>"; return; }
-    if (me.role === "admin") $("ib-dash").hidden = true;
+    if (me.role === "admin") $("ib-dash").style.display = "none";
     loadList().then(function () { var h = parseInt(location.hash.slice(1), 10); if (h) open(h); });
     if (me.role === "admin") loadNotices();
   });
