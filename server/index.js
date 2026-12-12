@@ -49,6 +49,10 @@ async function migrate() {
       id serial PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now(), inquiry_id int REFERENCES inquiries(id) ON DELETE CASCADE,
       to_role text NOT NULL, to_address text, link text, subject text, mode text NOT NULL, delivered boolean NOT NULL DEFAULT false, note text);
     CREATE SEQUENCE IF NOT EXISTS inquiry_ref_seq START 1001;
+    CREATE TABLE IF NOT EXISTS guests (guest_id text PRIMARY KEY, email text UNIQUE NOT NULL, salt text NOT NULL, hash text NOT NULL, iterations int NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+    CREATE TABLE IF NOT EXISTS guest_codes (id serial PRIMARY KEY, guest_id text NOT NULL REFERENCES guests(guest_id) ON DELETE CASCADE, code_hash text NOT NULL, kind text NOT NULL, expires_at timestamptz NOT NULL, used boolean NOT NULL DEFAULT false, tries int NOT NULL DEFAULT 0);
+    ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS guest_id text;
+    ALTER TABLE sessions ADD COLUMN IF NOT EXISTS kind text NOT NULL DEFAULT 'staff';
   `);
 }
 
@@ -93,7 +97,7 @@ async function sessionUser(req) {
   const h = String(req.headers.authorization || "");
   if (!tok && h.startsWith("Bearer ")) tok = h.slice(7).trim();
   if (!tok || tok.length > 100) return null;
-  const r = await q("SELECT username FROM sessions WHERE token_hash=$1 AND expires_at>now()", [sha(tok)]);
+  const r = await q("SELECT username FROM sessions WHERE token_hash=$1 AND expires_at>now() AND kind='staff'", [sha(tok)]);
   if (!r.rows[0] || !USERS[r.rows[0].username]) return null;
   const name = r.rows[0].username;
   return { username: name, role: USERS[name].role || "partner", type: USERS[name].type || "service", label: USERS[name].label || name };
@@ -144,6 +148,7 @@ async function notify(inq, toRole) {
   const real = isGuest ? inq.email : (toRole === "partner" ? PARTNER_EMAILS[inq.partner] : PARTNER_EMAILS.admin) || "";
   const lang = isGuest ? inq.lang : "en";
   const m = notifyText(toRole, lang, link, inq.ref);
+  return deliver(inq.id, toRole, real, m.subject, m.text, link);
   let to = "", mode = NOTIFY_MODE, delivered = false, note = "";
   if (NOTIFY_MODE === "live") to = real;
   else if (NOTIFY_MODE === "test") to = NOTIFY_TEST_TO;
@@ -159,10 +164,66 @@ async function notify(inq, toRole) {
   await q("INSERT INTO notifications (inquiry_id,to_role,to_address,link,subject,mode,delivered,note) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)", [inq.id, toRole, mode === "off" ? null : to || null, link, m.subject, mode, delivered, note]);
 }
 
+/* ---------- guest accounts ---------- */
+const GUEST_ITER = 150000;
+function hashPw(pw) { const salt = crypto.randomBytes(16); return { salt: salt.toString("base64"), hash: crypto.pbkdf2Sync(pw, salt, GUEST_ITER, 32, "sha256").toString("base64"), iterations: GUEST_ITER }; }
+function checkPw(row, pw) { const ref = row || { salt: "AAAAAAAAAAAAAAAAAAAAAA==", hash: "", iterations: GUEST_ITER }; const bits = crypto.pbkdf2Sync(String(pw), Buffer.from(ref.salt, "base64"), ref.iterations, 32, "sha256"); const want = Buffer.from(ref.hash, "base64"); return !!row && want.length === bits.length && crypto.timingSafeEqual(bits, want); }
+function newGuestId() { const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let o = "G-"; const b = crypto.randomBytes(8); for (let i = 0; i < 8; i++) o += a[b[i] % a.length]; return o; }
+// Returns { guestId, password|null }. A new account gets a strong random password (shown only in the guest's welcome email).
+async function ensureGuest(email) {
+  const ex = await q("SELECT guest_id FROM guests WHERE email=$1", [email]);
+  if (ex.rows[0]) return { guestId: ex.rows[0].guest_id, password: null };
+  const password = rid(15);
+  const h = hashPw(password);
+  for (let i = 0; i < 5; i++) {
+    const id = newGuestId();
+    const r = await q("INSERT INTO guests (guest_id,email,salt,hash,iterations) VALUES ($1,$2,$3,$4,$5) ON CONFLICT DO NOTHING RETURNING guest_id", [id, email, h.salt, h.hash, h.iterations]);
+    if (r.rows[0]) return { guestId: id, password };
+  }
+  throw new Error("guest id");
+}
+async function guestSession(req) {
+  const h = String(req.headers.authorization || ""); let tok = cookieOf(req, "lri_gsid");
+  if (!tok && h.startsWith("Bearer ")) tok = h.slice(7).trim();
+  if (!tok || tok.length > 100) return null;
+  const r = await q("SELECT username FROM sessions WHERE token_hash=$1 AND expires_at>now() AND kind='guest'", [sha(tok)]);
+  return r.rows[0] ? r.rows[0].username : null;
+}
+async function startGuestSession(guestId) {
+  const tok = rid(32);
+  await q("INSERT INTO sessions (token_hash,username,expires_at,kind) VALUES ($1,$2,now()+interval '12 hours','guest')", [sha(tok), guestId]);
+  return tok;
+}
+// Email-only messages to the guest (welcome login, one-time code). Content is the login itself, never thread content.
+async function emailGuest(inqId, email, lang, kind, vars) {
+  const portal = SITE + "/guest/";
+  let subject, text;
+  if (kind === "welcome") {
+    subject = lang === "is" ? "Gestagáttin þín — Luxury Rental Iceland" : "Your guest portal — Luxury Rental Iceland";
+    text = lang === "is" ? "Halló,\n\nTakk fyrir fyrirspurnina " + vars.ref + ". Svör og verðtilboð birtast í gestagáttinni þinni.\n\nGestanúmer: " + vars.guestId + "\nLykilorð: " + vars.password + "\nInnskráning: " + portal + "\n\nÞú getur líka skráð þig inn með netfanginu þínu og einnota kóða, eða opnað þráðinn beint: " + vars.link + "\n\nLuxury Rental Iceland"
+      : "Hello,\n\nThank you for inquiry " + vars.ref + ". Replies and price offers will appear in your guest portal.\n\nGuest ID: " + vars.guestId + "\nPassword: " + vars.password + "\nSign in: " + portal + "\n\nYou can also sign in with your email and a one-time code, or open your thread directly: " + vars.link + "\n\nLuxury Rental Iceland";
+  } else {
+    subject = lang === "is" ? "Innskráningarkóði — Luxury Rental Iceland" : "Your sign-in code — Luxury Rental Iceland";
+    text = lang === "is" ? "Innskráningarkóðinn þinn er " + vars.code + ". Hann gildir í 10 mínútur.\nEða smelltu hér: " + vars.magic + "\n\nLuxury Rental Iceland" : "Your sign-in code is " + vars.code + ". It is valid for 10 minutes.\nOr sign in with this link: " + vars.magic + "\n\nLuxury Rental Iceland";
+  }
+  await deliver(inqId, "guest", email, subject, text);
+}
+async function deliver(inqId, toRole, real, subject, text, link) {
+  let to = "", delivered = false, note = "";
+  if (NOTIFY_MODE === "live") to = real || ""; else if (NOTIFY_MODE === "test") to = NOTIFY_TEST_TO;
+  if (NOTIFY_MODE === "off") note = "sending switched off (NOTIFY_MODE=off)";
+  else if (!to) note = "no recipient address";
+  else if (!RESEND_API_KEY || !NOTIFY_FROM) note = "no email provider configured";
+  else {
+    try { const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + RESEND_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ from: NOTIFY_FROM, to: [to], subject, text }) }); delivered = r.ok; note = r.ok ? "sent" : "provider error " + r.status; } catch (e) { note = "provider error"; }
+  }
+  await q("INSERT INTO notifications (inquiry_id,to_role,to_address,link,subject,mode,delivered,note) VALUES ($1,$2,$3,$4,$5,$6,$7,$8)", [inqId, toRole, NOTIFY_MODE === "off" ? null : to || null, link || null, subject, NOTIFY_MODE, delivered, note]);
+}
+
 /* ---------- views ---------- */
 function inquiryOut(r, full) {
   const o = { id: r.id, ref: r.ref, createdAt: r.created_at, updatedAt: r.updated_at, status: r.status, category: r.category, service: r.service, partner: r.partner, name: r.name, guests: r.guests, dateFrom: r.date_from ? r.date_from.toISOString().slice(0, 10) : null, dateTo: r.date_to ? r.date_to.toISOString().slice(0, 10) : null, timePref: r.time_pref, lang: r.lang, isTest: r.is_test };
-  if (full) { o.email = r.email; o.phone = r.phone; o.message = r.message; o.guestLink = SITE + "/thread.html#t=" + r.guest_token; }
+  if (full) { o.email = r.email; o.phone = r.phone; o.message = r.message; o.guestLink = SITE + "/thread.html#t=" + r.guest_token; o.guestId = r.guest_id; }
   return o;
 }
 const offerOut = o => ({ id: o.id, status: o.status, createdAt: o.created_at, updatedAt: o.updated_at, data: o.data, totals: o.totals });
@@ -227,6 +288,10 @@ async function handle(req, res) {
     const r = await q("INSERT INTO inquiries (ref,category,service,partner,name,email,phone,date_from,date_to,time_pref,guests,message,lang,guest_token,is_test,ip_hash) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16) RETURNING *",
       [ref, category, service || null, ROUTING[category] || null, name, email, phone || null, dateFrom || null, dateTo || null, timePref || null, guests, message || null, lang, token, isTest, sha(ip + ":lri").slice(0, 16)]);
     const inq = r.rows[0];
+    const g = await ensureGuest(email);
+    await q("UPDATE inquiries SET guest_id=$2 WHERE id=$1", [inq.id, g.guestId]);
+    if (g.password) await emailGuest(inq.id, email, lang, "welcome", { ref, guestId: g.guestId, password: g.password, link: SITE + "/thread.html#t=" + token });
+    else await notify(inq, "guest");
     if (message) await q("INSERT INTO messages (inquiry_id,author_role,author,kind,body,read_by_guest) VALUES ($1,'guest',$2,'text',$3,true)", [inq.id, name, message]);
     await q("INSERT INTO messages (inquiry_id,author_role,author,kind,body,read_by_guest) VALUES ($1,'system','Luxury Rental Iceland','system',$2,true)", [inq.id, lang === "is" ? "Fyrirspurnin þín er komin til okkar. Svör og tilboð birtast hér í þessum einkaþræði." : "Your inquiry has reached us. Replies and offers will appear here in this private thread."]);
     if (inq.partner) await notify(inq, "partner"); else await notify(inq, "admin");
@@ -271,6 +336,62 @@ async function handle(req, res) {
       return J(200, { ok: true, status: st });
     }
     return J(404, { error: "not_found" });
+  }
+
+  /* Guest portal: guest ID + password, or email + one-time code / magic link */
+  if (p === "/api/guest/login" && req.method === "POST") {
+    if (limited("glogin:" + ip, 10, 10 * 60000)) return J(429, { error: "rate" });
+    const b = await readBody(req, 4096);
+    const id = str(b.guestId, 20).toUpperCase();
+    const r = await q("SELECT * FROM guests WHERE guest_id=$1", [id]);
+    if (!checkPw(r.rows[0], String(b.password || "").slice(0, 200))) return J(401, { error: "bad_credentials" });
+    const tok = await startGuestSession(id);
+    return J(200, { ok: true, token: tok }, { "Set-Cookie": "lri_gsid=" + tok + "; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=43200" });
+  }
+  if (p === "/api/guest/code" && req.method === "POST") {
+    const b = await readBody(req, 4096);
+    const email = str(b.email, 200).toLowerCase();
+    if (limited("gcode:" + ip, 5, 15 * 60000) || limited("gcodee:" + email, 3, 15 * 60000)) return J(429, { error: "rate" });
+    const ok = { ok: true, message: { en: "If this email has an inquiry with us, a sign-in code is on its way.", is: "Ef þetta netfang tengist fyrirspurn hjá okkur er innskráningarkóði á leiðinni." } };
+    if (!isEmail(email)) return J(200, ok);
+    const g = (await q("SELECT guest_id FROM guests WHERE email=$1", [email])).rows[0];
+    if (!g) return J(200, ok);
+    const code = String(crypto.randomInt(0, 1000000)).padStart(6, "0");
+    const magic = rid(24);
+    await q("UPDATE guest_codes SET used=true WHERE guest_id=$1 AND NOT used", [g.guest_id]);
+    await q("INSERT INTO guest_codes (guest_id,code_hash,kind,expires_at) VALUES ($1,$2,'code',now()+interval '10 minutes'),($1,$3,'magic',now()+interval '10 minutes')", [g.guest_id, sha(g.guest_id + ":" + code), sha(magic)]);
+    const last = (await q("SELECT id,lang FROM inquiries WHERE guest_id=$1 ORDER BY id DESC LIMIT 1", [g.guest_id])).rows[0];
+    await emailGuest(last ? last.id : null, email, b.lang === "is" ? "is" : (last ? last.lang : "en"), "code", { code, magic: SITE + "/guest/#m=" + magic });
+    return J(200, ok);
+  }
+  if (p === "/api/guest/verify" && req.method === "POST") {
+    if (limited("gverify:" + ip, 10, 10 * 60000)) return J(429, { error: "rate" });
+    const b = await readBody(req, 4096);
+    let row;
+    if (b.magic) row = (await q("SELECT * FROM guest_codes WHERE code_hash=$1 AND kind='magic' AND NOT used AND expires_at>now()", [sha(str(b.magic, 100))])).rows[0];
+    else {
+      const email = str(b.email, 200).toLowerCase();
+      const g = (await q("SELECT guest_id FROM guests WHERE email=$1", [email])).rows[0];
+      if (g) {
+        const c = (await q("SELECT * FROM guest_codes WHERE guest_id=$1 AND kind='code' AND NOT used AND expires_at>now() ORDER BY id DESC LIMIT 1", [g.guest_id])).rows[0];
+        if (c) { await q("UPDATE guest_codes SET tries=tries+1, used=(tries+1>=5) WHERE id=$1", [c.id]); if (c.code_hash === sha(g.guest_id + ":" + str(b.code, 10)) && c.tries < 5) row = c; }
+      }
+    }
+    if (!row) return J(401, { error: "bad_code" });
+    await q("UPDATE guest_codes SET used=true WHERE guest_id=$1", [row.guest_id]);
+    const tok = await startGuestSession(row.guest_id);
+    return J(200, { ok: true, token: tok }, { "Set-Cookie": "lri_gsid=" + tok + "; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=43200" });
+  }
+  if (p === "/api/guest/me" && req.method === "GET") {
+    const gid = await guestSession(req);
+    if (!gid) return J(401, { error: "auth" });
+    const r = await q("SELECT * FROM inquiries WHERE guest_id=$1 ORDER BY updated_at DESC", [gid]);
+    return J(200, { guestId: gid, inquiries: r.rows.map(x => ({ ref: x.ref, service: x.service, category: x.category, status: x.status, updatedAt: x.updated_at, dateFrom: inquiryOut(x).dateFrom, token: x.guest_token, isTest: x.is_test })) });
+  }
+  if (p === "/api/guest/logout" && req.method === "POST") {
+    const h = String(req.headers.authorization || ""); let tok = cookieOf(req, "lri_gsid"); if (!tok && h.startsWith("Bearer ")) tok = h.slice(7);
+    if (tok) await q("DELETE FROM sessions WHERE token_hash=$1 AND kind='guest'", [sha(tok)]);
+    return J(200, { ok: true }, { "Set-Cookie": "lri_gsid=; Path=/; HttpOnly; Secure; SameSite=None; Max-Age=0" });
   }
 
   /* Auth */
@@ -335,6 +456,12 @@ async function portal(req, res, p, user, J) {
       if (b.status === "closed" || b.status === "reopen") await q("UPDATE inquiries SET status=$2, updated_at=now() WHERE id=$1", [inq.id, b.status === "closed" ? "closed" : "new"]);
       if (b.status === "reopen") await setStatus(inq.id);
       return J(200, { ok: true });
+    }
+    if (sub === "/guest-reset" && req.method === "POST") {
+      if (user.role !== "admin" || !inq.guest_id) return J(403, { error: "forbidden" });
+      const pw = rid(15); const h = hashPw(pw);
+      await q("UPDATE guests SET salt=$2, hash=$3, iterations=$4 WHERE guest_id=$1", [inq.guest_id, h.salt, h.hash, h.iterations]);
+      return J(200, { guestId: inq.guest_id, password: pw, note: "Shown once. Give it to the guest only through a secure channel." });
     }
     if (sub === "/messages" && req.method === "POST") {
       const b = await readBody(req, 16 * 1024);
