@@ -67,3 +67,5 @@
 .ib-link{word-break:break-all;font-size:13px}
 .ib-note{font-size:13px;opacity:.75}
 .iq-wrap input,.iq-wrap select,.iq-wrap textarea{background:rgba(255,255,255,.04);color:inherit;border:1px solid rgba(201,184,150,.3);padding:8px 10px;font:inherit}
+.offer-card.is-preview h3,.offer-card.is-preview .of-table td,.offer-card.is-preview .of-sum{color:#1d1d1b}
+.offer-card.is-preview .of-table th{color:#5a5040}

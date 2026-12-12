@@ -308,10 +308,13 @@ async function handle(req, res) {
     const sub = m[2] || "";
     if (!sub && req.method === "GET") {
       const msgs = await q("SELECT * FROM messages WHERE inquiry_id=$1 ORDER BY id", [inq.id]);
-      const offers = await q("SELECT * FROM offers WHERE inquiry_id=$1 AND status IN ('ready','sent','accepted','declined') ORDER BY id", [inq.id]);
-      await q("UPDATE messages SET read_by_guest=true WHERE inquiry_id=$1", [inq.id]);
+      // Staff (signed-in partner of this inquiry, or LRI admin) also see offers that are ready but not yet sent, marked as a preview.
+      const staff = await sessionUser(req);
+      const staffView = !!staff && (staff.role === "admin" || staff.username === inq.partner);
+      const offers = await q("SELECT * FROM offers WHERE inquiry_id=$1 AND status IN (" + (staffView ? "'ready'," : "") + "'sent','accepted','declined') ORDER BY id", [inq.id]);
+      if (!staffView) await q("UPDATE messages SET read_by_guest=true WHERE inquiry_id=$1", [inq.id]);
       const vis = new Set(offers.rows.map(o => o.id));
-      return J(200, { inquiry: { ref: inq.ref, category: inq.category, service: inq.service, name: inq.name, dateFrom: inquiryOut(inq).dateFrom, dateTo: inquiryOut(inq).dateTo, timePref: inq.time_pref, guests: inq.guests, lang: inq.lang, status: inq.status, isTest: inq.is_test },
+      return J(200, { inquiry: { ref: inq.ref, category: inq.category, service: inq.service, name: inq.name, dateFrom: inquiryOut(inq).dateFrom, dateTo: inquiryOut(inq).dateTo, timePref: inq.time_pref, guests: inq.guests, lang: inq.lang, status: inq.status, isTest: inq.is_test, staffPreview: staffView },
         messages: msgs.rows.filter(x => x.kind !== "offer" || vis.has(x.offer_id)).map(msgOut), offers: offers.rows.map(guestOffer) });
     }
     if (sub === "/messages" && req.method === "POST") {
