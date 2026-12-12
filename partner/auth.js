@@ -1,48 +1,25 @@
-/* Partner demo auth: PBKDF2-SHA256 check in the browser against hashes in accounts.js.
+/* Partner auth: server-side check via the inquiry API (no password hashes in the browser).
    Session is kept in sessionStorage for this browser tab only (12 hours). Demo only. */
 window.LRIPartnerAuth = (function () {
   var SESSION_KEY = "lri-partner-session";
   var DATA_PREFIX = "lri-partner-demo:";
   var SESSION_MS = 12 * 60 * 60 * 1000;
 
-  function b64ToBytes(b64) {
-    var bin = atob(b64);
-    var out = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-
-  function findAccount(username) {
-    var u = String(username || "").trim().toLowerCase();
-    var list = window.LRI_PARTNER_ACCOUNTS || [];
-    for (var i = 0; i < list.length; i++) if (list[i].username === u) return list[i];
-    return null;
-  }
-
-  function derive(password, saltB64, iterations) {
-    var enc = new TextEncoder();
-    return crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]).then(function (key) {
-      return crypto.subtle.deriveBits({ name: "PBKDF2", salt: b64ToBytes(saltB64), iterations: iterations, hash: "SHA-256" }, key, 256);
-    }).then(function (bits) { return new Uint8Array(bits); });
-  }
-
-  function sameBytes(a, b) {
-    if (a.length !== b.length) return false;
-    var diff = 0;
-    for (var i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
-    return diff === 0;
-  }
-
+  var TOKEN_KEY = "lri-staff-token";
+  var ROLE_KEY = "lri-staff-role";
+  /* Server-side check (PBKDF2 hashes live only on the server). Session = httpOnly cookie + bearer token for this tab. */
   function verify(username, password) {
-    var acct = findAccount(username);
-    if (!window.crypto || !crypto.subtle) return Promise.reject(new Error("no-crypto"));
-    // Always run the derivation so unknown usernames take the same time as known ones.
-    var ref = acct || (window.LRI_PARTNER_ACCOUNTS || [])[0];
-    if (!ref) return Promise.resolve(null);
-    return derive(password, ref.salt, ref.iterations).then(function (bits) {
-      return acct && sameBytes(bits, b64ToBytes(acct.hash)) ? acct.username : null;
+    return LRI.api("/api/auth/login", { method: "POST", body: { username: username, password: password }, auth: false }).then(function (j) {
+      if (j && j.ok && j.token) {
+        try { sessionStorage.setItem(TOKEN_KEY, j.token); sessionStorage.setItem(ROLE_KEY, JSON.stringify(j.user)); } catch (e) {}
+        return j.user.username;
+      }
+      if (j && j._status === 429) throw new Error("rate");
+      return null;
     });
   }
+  function staffUser() { try { return JSON.parse(sessionStorage.getItem(ROLE_KEY) || "null"); } catch (e) { return null; } }
+  function findAccount(u) { return u ? { username: u } : null; }
 
   function startSession(username) {
     try {
@@ -62,6 +39,7 @@ window.LRIPartnerAuth = (function () {
 
   function endSession() {
     try { sessionStorage.removeItem(SESSION_KEY); } catch (e) {}
+    try { LRI.api("/api/auth/logout", { method: "POST", body: {} }); sessionStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(ROLE_KEY); } catch (e) {}
   }
 
   function isObj(o) { return o && typeof o === "object" && !Array.isArray(o); }
@@ -107,5 +85,5 @@ window.LRIPartnerAuth = (function () {
     return window.LRI_PARTNER_DEMO.defaults(username);
   }
 
-  return { verify: verify, startSession: startSession, currentUser: currentUser, endSession: endSession, loadData: loadData, saveData: saveData, resetData: resetData };
+  return { staffUser: staffUser, verify: verify, startSession: startSession, currentUser: currentUser, endSession: endSession, loadData: loadData, saveData: saveData, resetData: resetData };
 })();

@@ -11,8 +11,9 @@
     err.classList.add("is-visible");
   }
 
+  function dest() { var su = LRIPartnerAuth.staffUser(); return su && su.role === "admin" ? "inbox.html" : DASH; }
   if (LRIPartnerAuth.currentUser()) {
-    window.location.replace(DASH);
+    window.location.replace(dest());
     return;
   }
 
@@ -26,7 +27,7 @@
     LRIPartnerAuth.verify(u, p).then(function (user) {
       if (user) {
         LRIPartnerAuth.startSession(user);
-        window.location.href = DASH;
+        window.location.href = dest();
         return;
       }
       fails++;
