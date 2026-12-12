@@ -22,3 +22,12 @@ services:
         value: "off"
       - key: SITE_URL
         value: https://luxuryrentaliceland.is
+
+databases:
+  - name: lri-inquiries-db
+    plan: free
+    region: frankfurt
+    postgresMajorVersion: "17"
+    databaseName: lri_inquiries_db
+    user: lri_inquiries_db_user
+    ipAllowList: []
